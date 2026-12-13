@@ -755,3 +755,10 @@
     flex: 1 1 auto;
   }
 }
+
+/* Three tabs need the room: Pip alone stands for the name (the link is still labelled for screen readers). */
+@media (max-width: 519px) {
+  .wordmark-text {
+    display: none;
+  }
+}

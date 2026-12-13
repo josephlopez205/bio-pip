@@ -407,6 +407,9 @@
   }
 }
 @media (max-width: 379px) {
+  .topbar {
+    gap: 4px;
+  }
   .topnav {
     gap: 0;
   }

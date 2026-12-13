@@ -34,6 +34,10 @@ export function AppShell() {
   }, [pathname, hash]);
 
   const isHome = pathname === "/";
+  const lessonPath = `/lessons/${lessons[0].slug}`;
+  const sandboxPath = `${lessonPath}/sandbox`;
+  // The sandbox lives under the lesson's address but has its own tab, so only one of the two lights up.
+  const inLesson = pathname.startsWith(lessonPath) && pathname !== sandboxPath;
 
   return (
     <div className="shell">
@@ -48,8 +52,15 @@ export function AppShell() {
           </span>
         </Link>
         <nav className="topnav" aria-label="Main">
-          <NavLink to={`/lessons/${lessons[0].slug}`} className="topnav-link">
+          <Link
+            to={lessonPath}
+            className={`topnav-link${inLesson ? " active" : ""}`}
+            aria-current={inLesson ? "page" : undefined}
+          >
             Lesson
+          </Link>
+          <NavLink to={sandboxPath} className="topnav-link">
+            Sandbox
           </NavLink>
           <NavLink to="/glossary" className="topnav-link">
             Glossary
