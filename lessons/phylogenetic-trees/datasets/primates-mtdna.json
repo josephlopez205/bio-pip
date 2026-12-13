@@ -1,0 +1,12 @@
+{
+  "id": "primates-mtdna",
+  "notes": "Simplified, hand-picked 30bp stretch for teaching purposes only — not a real alignment used for research.",
+  "taxa": ["Human", "Chimp", "Gorilla", "Orangutan", "Gibbon"],
+  "sequences": {
+    "Human": "ATGCGATCCGTAAGCTTACGGATCCGTAAG",
+    "Chimp": "ATGCGATCCGTAAGCTTACGGATCCGTAAC",
+    "Gorilla": "ATGCGATCCGTAAGCTTACGGATCCCTAAC",
+    "Orangutan": "ATGCGATCCGTAAGATTACGGATACCTAAC",
+    "Gibbon": "ATGCTATCCGTAAGATTACAGATACCTAGC"
+  }
+}

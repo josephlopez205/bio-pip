@@ -1,0 +1,21 @@
+The simplest distance between two aligned sequences is the fraction of
+sites that differ — the **p-distance**:
+
+<DigDeeper title="The formula">
+
+$$ p = \frac{\text{number of mismatched sites}}{\text{number of compared sites}} $$
+
+Gap characters aren't counted as sites either way.
+
+</DigDeeper>
+
+<Pip say="Click every mismatch between Human and Gorilla. I'll keep the running count." />
+
+<SequencePairCompare a="ATGCGATCCGTAAGCTTACGGATCCGTAAG" b="ATGCGATCCGTAAGCTTACGGATCCCTAAC" labelA="Human" labelB="Gorilla" />
+
+<Checkpoint id="p-distance" />
+
+<RecapCard bullets={[
+  "p-distance = fraction of aligned sites that differ.",
+  "It's easy to compute but, as we'll see next, it underestimates true change.",
+]} />

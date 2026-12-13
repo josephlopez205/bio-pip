@@ -1,0 +1,48 @@
+**UPGMA** (Unweighted Pair Group Method with Arithmetic mean) builds a tree
+by repeatedly merging the two closest clusters, then averaging distances
+to the new cluster, until only one cluster — the root — is left.
+
+Each round has three moves:
+
+1. **Find** the smallest number. Those two are the closest pair.
+2. **Join** them into one group on the tree, at half that number.
+3. **Average** to get the new group's distance to everyone else. This uses
+   different numbers: the ones between the group's members and the others.
+
+The numbers come straight from the DNA you compared in the last section. To
+keep the arithmetic easy, we'll count the letters that differ (like 2)
+instead of writing the p-distance (2 ÷ 30 = 0.067). The tree comes out the same.
+
+<Pip say="Curious about a number? Point at it, or tap it, and I'll dig up where it came from." />
+
+<UpgmaPlayground dataset="primates-mtdna" mode="guided" />
+
+<DigDeeper title="The averaging formula">
+
+When clusters $i$ and $j$ merge into a new cluster, its distance to any
+other cluster $k$ is a size-weighted average:
+
+$$ d_{(ij),k} = \frac{n_i\,d_{ik} + n_j\,d_{jk}}{n_i + n_j} $$
+
+where $n_i$ and $n_j$ are how many original taxa are in each cluster. This
+is why a cluster of 3 taxa pulls the average toward itself more than a
+single leaf would. It gives exactly the same answer as averaging every
+original pair between the two groups, which is what the steps above show.
+
+</DigDeeper>
+
+<Predict prompt="After the first merge, will the new cluster's distance to a third taxon be exactly the average of the two original distances?">
+
+Only if both merging clusters started as single leaves (size 1 each) — then
+yes, it's a plain average. Once a cluster has more than one member, the
+average is weighted by cluster size, not a simple 50/50 split.
+
+</Predict>
+
+<Checkpoint id="upgma-guided" />
+
+<RecapCard bullets={[
+  "UPGMA always merges the two currently-closest clusters.",
+  "A group's distance to anyone else is the average over every original pair.",
+  "The merge height (branch length to root) is half the distance at merge time — this is what makes the tree ultrametric.",
+]} />

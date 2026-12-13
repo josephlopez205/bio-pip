@@ -1,0 +1,12 @@
+{
+  "id": "dog-breeds",
+  "notes": "Simplified, hand-picked 30bp stretch for teaching purposes only — not real sequence data.",
+  "taxa": ["Maltese", "Bichon", "Poodle", "Wolf", "Fox"],
+  "sequences": {
+    "Maltese": "TTGCGATCAGTAAGCTTAGCGATCCGTAAG",
+    "Bichon": "TTGCGATCAGTAAGCTTAGCGATCCGTAAC",
+    "Poodle": "TTGCGATCAGTAAGCTTAGCAATCCCTAAC",
+    "Wolf": "TTGCGATCTGTAAGATTAGCGATACCTAAC",
+    "Fox": "TTACGATCTGTAAGATTAGTGATACCTAGC"
+  }
+}

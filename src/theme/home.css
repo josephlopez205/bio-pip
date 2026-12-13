@@ -1,0 +1,423 @@
+/* The front page: a playable family tree, then the visitor's gel. */
+.page--home {
+  padding-bottom: var(--s-8);
+}
+.home {
+  display: grid;
+  gap: clamp(64px, 9vw, 120px);
+}
+
+/* ---------- headline, with Pip leaning on the slab beneath ---------- */
+.hero-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-5) var(--s-6);
+  align-items: end;
+}
+.hero-words {
+  padding-bottom: var(--s-5);
+}
+.hero h1 {
+  max-width: 17ch;
+  font-size: var(--step-4);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.hero-lede {
+  max-width: 46ch;
+  margin-top: var(--s-4);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+.hero-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  margin-top: var(--s-5);
+}
+.hero-meta {
+  color: var(--ink-soft);
+}
+.hero-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-pip {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin-right: clamp(0px, 3vw, 44px);
+}
+.hero-dog {
+  flex: none;
+  margin-bottom: -15px; /* paws over the slab's edge */
+  pointer-events: none;
+}
+.hero-dog .pip {
+  display: block;
+}
+.hero-dog .pip-eyes {
+  transform: translate(var(--look-x, 0), var(--look-y, 0));
+}
+.hero-news {
+  position: relative;
+  width: max-content;
+  max-width: 250px;
+  margin-bottom: 78px;
+  text-wrap: balance;
+  padding: 12px 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 16px 16px 4px 16px;
+}
+.hero-pip--off .hero-news {
+  margin-bottom: var(--s-4);
+  border-radius: 16px;
+}
+
+/* the pipette lets go of a drop */
+.drip {
+  position: relative;
+  display: grid;
+}
+.drip::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 18px;
+  width: 7px;
+  height: 9px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: var(--dye-orange);
+  opacity: 0;
+}
+.btn--drip:hover .drip::after,
+.btn--drip:focus-visible .drip::after {
+  animation: drip 900ms cubic-bezier(0.5, 0, 0.9, 0.6) 2;
+}
+@keyframes drip {
+  0% {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  35% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(38px);
+  }
+}
+
+/* ---------- the living tree ---------- */
+.living {
+  --row: 54px; /* matches ROW in LivingTree.tsx */
+  padding: clamp(14px, 2vw, 26px);
+}
+.living-stage {
+  display: grid;
+  grid-template-columns: max-content minmax(150px, 1fr);
+}
+.living-rows {
+  position: relative;
+  display: grid;
+  height: calc(5 * var(--row));
+}
+.living-row {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  height: var(--row);
+  transition: transform 700ms var(--ease-out);
+}
+.living-name {
+  width: 6.4rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.living-letters {
+  display: flex;
+  gap: 2px;
+}
+.living-base {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 42px;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--base-ink);
+  background: var(--base-bg);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 600ms, color 600ms, transform 160ms var(--ease-out);
+}
+/* once the letters have landed, the ones everybody shares step back */
+.living:not(.is-letters) .living-base.is-shared {
+  color: var(--ink-soft);
+  font-weight: 400;
+  background: rgba(255, 255, 255, 0.35);
+}
+.living .living-base:hover {
+  color: var(--base-ink);
+  background: var(--base-bg);
+  transform: translateY(-3px);
+}
+.living-base:active {
+  transform: scale(0.92);
+}
+.living-base.is-mutant {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.living-letter {
+  display: block;
+}
+.living.is-done .living-letter {
+  animation: letter-flip 380ms var(--ease-out);
+}
+@keyframes letter-flip {
+  from {
+    transform: rotateX(90deg);
+  }
+}
+.living-base.is-invited::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 3px solid var(--dye-orange);
+  border-radius: 9px;
+  animation: invite 1.3s ease-in-out 4 alternate both;
+}
+@keyframes invite {
+  from {
+    opacity: 0.35;
+    transform: scale(1.14);
+  }
+}
+
+.living-tree {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.living-branch {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: d 700ms var(--ease-out);
+  animation: branch-grow 520ms var(--ease-out) backwards; /* dashed only while growing, so it's whole at rest */
+}
+.living-joint {
+  transition: transform 700ms var(--ease-out);
+}
+.living-joint circle {
+  fill: var(--dye-blue);
+  stroke: var(--slab);
+  stroke-width: 2;
+  animation: joint-pop 380ms var(--ease-spring) both;
+}
+@keyframes branch-grow {
+  from {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  to {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes joint-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* opening: letters land row by row, then the tree grows from leaves to root */
+.living.is-letters .living-base {
+  animation: letter-land 520ms var(--ease-out) var(--d) both;
+}
+@keyframes letter-land {
+  from {
+    opacity: 0;
+    transform: translateY(-90px) scaleY(1.5);
+  }
+}
+.living.is-letters .living-branch,
+.living.is-letters .living-joint,
+.living.is-letters .living-joint circle {
+  visibility: hidden;
+  animation: none;
+}
+.living.is-tree .living-branch {
+  animation-delay: calc(250ms + var(--step) * 300ms);
+}
+.living.is-tree .living-joint circle {
+  animation-delay: calc(520ms + var(--step) * 300ms);
+}
+
+.living-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin-top: var(--s-4);
+}
+.living-bar .btn {
+  min-height: 44px;
+}
+.living-note {
+  margin-left: auto;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+.living-note-compact {
+  display: none;
+}
+
+/* ---------- your gel ---------- */
+.garden {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  scroll-margin-top: var(--s-5);
+}
+.garden h2 {
+  font-size: var(--step-3);
+}
+.garden-lede {
+  max-width: 44ch;
+  margin-top: var(--s-4);
+}
+.gel.is-waiting .band--run {
+  animation: none;
+  opacity: 0 !important;
+}
+
+/* ---------- footer, on every page ---------- */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-5);
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--s-4) 128px var(--s-5) clamp(16px, 3.5vw, 48px); /* right side is Pip's corner */
+}
+.site-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ---------- narrower: only the letters that differ, bigger ---------- */
+@media (max-width: 1199px) {
+  .living-stage {
+    --compact: 1;
+  }
+  .living-base.is-extra {
+    display: none;
+  }
+  .living-base {
+    width: 44px;
+  }
+  .living-note-compact {
+    display: inline;
+  }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .hero-pip {
+    flex-direction: column;
+    align-items: center;
+    margin-right: 0;
+  }
+  .hero-news {
+    max-width: 210px;
+    margin-bottom: 6px;
+    border-radius: 16px;
+  }
+}
+@media (max-width: 899px) {
+  .garden {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 699px) {
+  .hero-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .hero-words {
+    padding-bottom: var(--s-3);
+  }
+  .hero-lede {
+    font-size: var(--step-0);
+  }
+  .hero-pip {
+    justify-content: flex-end;
+    margin-right: 4px;
+  }
+  .hero-news {
+    max-width: 232px;
+    margin-bottom: 40px;
+  }
+  .hero-dog .pip {
+    width: 108px;
+    height: auto;
+  }
+  .hero-dog {
+    margin-bottom: -11px;
+  }
+  .living {
+    padding: 12px 10px;
+  }
+  .living-stage {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  .living-name {
+    width: 4.5rem;
+    font-size: 0.8rem;
+  }
+  .living-base {
+    width: 26px;
+  }
+  .living-note {
+    margin-left: 0;
+  }
+}
+@media (max-width: 379px) {
+  .topnav {
+    gap: 0;
+  }
+  .topnav-link {
+    padding: 0 4px;
+  }
+  .living-name {
+    width: 3.8rem;
+    font-size: 0.7rem;
+  }
+  .living-base {
+    width: 20px;
+  }
+}

@@ -1,0 +1,53 @@
+Every tree has the same few parts:
+
+- **Leaf (tip)**: a <Term term="taxon" /> we actually observed — a species or a sequence.
+- **Internal node**: a hypothesized common ancestor where a lineage split.
+- **Root**: the most recent common ancestor of everything in the tree.
+- **Branch (edge)**: a length, usually representing time or amount of change.
+
+<Pip say="A tree is a mobile, not a ladder. Spin any branch around its node and it still means the exact same thing." />
+
+<TreeCanvas rotatable scaled height={280} root={{
+  id: "root",
+  members: ["Human", "Chimp", "Gorilla", "Orangutan", "Gibbon"],
+  height: 1,
+  children: [
+    {
+      id: "great-apes",
+      members: ["Human", "Chimp", "Gorilla", "Orangutan"],
+      height: 0.6,
+      children: [
+        {
+          id: "hominini",
+          members: ["Human", "Chimp", "Gorilla"],
+          height: 0.3,
+          children: [
+            { id: "human-chimp", members: ["Human", "Chimp"], height: 0.1, children: [
+              { id: "Human", members: ["Human"], height: 0 },
+              { id: "Chimp", members: ["Chimp"], height: 0 },
+            ] },
+            { id: "Gorilla", members: ["Gorilla"], height: 0 },
+          ],
+        },
+        { id: "Orangutan", members: ["Orangutan"], height: 0 },
+      ],
+    },
+    { id: "Gibbon", members: ["Gibbon"], height: 0 },
+  ],
+}} />
+
+<Predict prompt="If you swapped the left/right order of Human and Chimp under their shared node, would the tree mean something different?">
+
+No — rotating children around a node never changes what the tree claims
+about ancestry. Only the **branching pattern** (which nodes connect to
+which) and the **branch lengths** carry information.
+
+</Predict>
+
+<Checkpoint id="reading-a-tree" />
+
+<RecapCard bullets={[
+  "Leaves are observed taxa; internal nodes are inferred ancestors.",
+  "The root is the common ancestor of the whole tree.",
+  "Rotating a node's children changes nothing about the tree's meaning.",
+]} />

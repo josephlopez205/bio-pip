@@ -1,0 +1,75 @@
+<Pip say="One more check, then your tree gets planted in the Garden." expression="celebrate" />
+
+<Quiz questions={[
+  {
+    id: "q1",
+    prompt: "What does p-distance measure?",
+    choices: [
+      "The fraction of aligned sites that differ between two sequences",
+      "The number of internal nodes in a tree",
+      "The total length of a tree's branches",
+    ],
+    correctIndex: 0,
+  },
+  {
+    id: "q2",
+    prompt: "Why does Jukes-Cantor correct the raw p-distance upward?",
+    choices: [
+      "To make trees look more symmetric",
+      "Because multiple mutations can hit the same site and cancel out visibly",
+      "Because gaps always undercount distance",
+    ],
+    correctIndex: 1,
+  },
+  {
+    id: "q3",
+    prompt: "UPGMA assumes which of the following?",
+    choices: [
+      "A constant mutation rate across all lineages (a molecular clock)",
+      "That all taxa are equally related",
+      "That gaps never occur",
+    ],
+    correctIndex: 0,
+  },
+  {
+    id: "q4",
+    prompt: "What does Neighbor-Joining's Q-value correct for, that plain distance doesn't?",
+    choices: [
+      "The alphabet size of the sequences",
+      "How far each candidate pair already is from everything else",
+      "The number of taxa in the dataset",
+    ],
+    correctIndex: 1,
+  },
+  {
+    id: "q5",
+    prompt: "A clade with 40% bootstrap support out of 100 resamples means:",
+    choices: [
+      "It is definitely wrong",
+      "It reappeared in 40 of the 100 resampled trees — fairly low confidence",
+      "40% of the sequence data was corrupted",
+    ],
+    correctIndex: 1,
+  },
+]} />
+
+<DigDeeper title="Worked example you can redo by hand">
+
+Matrix for A, B, C, D: AB=17, AC=21, AD=31, BC=30, BD=34, CD=28.
+
+UPGMA merges A+B first (height 8.5), then merges C into (A,B) at height
+12.75 — because $d_{(AB),C} = 25.5$ is smaller than $d_{C,D} = 28$ — and
+finally joins D at height 15.5. Try tracing it yourself before checking
+against `UpgmaPlayground` from section 7 with a matching matrix.
+
+</DigDeeper>
+
+<Checkpoint id="final-check" />
+
+<GardenReward lessonTitle="Growing Family Trees from DNA" />
+
+<RecapCard bullets={[
+  "p-distance and Jukes-Cantor turn sequences into numbers trees can use.",
+  "UPGMA assumes a molecular clock; Neighbor-Joining doesn't.",
+  "Bootstrap support tells you how much to trust a given branch.",
+]} />

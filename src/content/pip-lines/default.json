@@ -1,0 +1,27 @@
+{
+  "happy": [
+    "Woof! That's the one.",
+    "Good sniffing! Exactly right.",
+    "Yes! My tail is wagging.",
+    "Nailed it. Have an imaginary treat."
+  ],
+  "oops": [
+    "Hmm, sniff again! Not quite that one.",
+    "Close! Take another look.",
+    "Not that one, but you're on the trail.",
+    "Wobble. Try a different spot?"
+  ],
+  "celebrate": [
+    "Band stained! Look at it glow on your lane.",
+    "Section done! Zoomies time.",
+    "Another band in place. You're running this gel!"
+  ],
+  "nudge": [
+    "Stuck? Click me for a hint.",
+    "Psst, I've got a hint if you want one.",
+    "Take your time. I'm right here if you need a nudge."
+  ],
+  "sleepy": ["zzz… wake me with any key."],
+  "noHint": "No hint on this page. Just explore, and click anything that looks clickable!",
+  "welcomeBack": "Welcome back! Your flag is where you left off."
+}

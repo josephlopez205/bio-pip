@@ -1,0 +1,8 @@
+{
+  "taxon": "A named group of organisms being compared (e.g. \"Human\", \"Chimp\"). Plural: taxa.",
+  "clade": "A group of taxa that all descend from one common ancestor, including that ancestor.",
+  "OTU": "Operational Taxonomic Unit — the thing at the tip of a tree branch (a species, a sequence, a sample).",
+  "ultrametric": "A tree where every leaf is the same distance from the root — the molecular-clock assumption, baked into UPGMA.",
+  "molecular clock": "The assumption that mutations accumulate at a constant rate across all lineages over time.",
+  "bootstrap support": "How often a clade reappears when the same algorithm is re-run on resampled columns of the alignment — a rough confidence score, not a probability."
+}

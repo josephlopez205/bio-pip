@@ -1,0 +1,130 @@
+{
+  "title": "Choose the visual world for Pip's Bio Garden",
+  "question": "The roll assigned Gel Run. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Gel Run",
+      "kicker": "THE ROLL",
+      "lineage": "teaching-lab agarose gel electrophoresis",
+      "thesis": "Every lesson is a gel run: sections are bands that migrate down your lane as you learn.",
+      "palette": ["#CFE5E6", "#2F45B8", "#17A2B8", "#F28A1E", "#E04F7C", "#14213D"],
+      "materials": ["translucent agarose slab", "loading-dye ink", "lab tape with marker labels", "pipette-tip accents"],
+      "viewport": "Home: a gel slab fills the screen, one lane per lesson with a marker-labeled well; Pip peeks over the tray edge. Lesson: your lane is the left rail, the stage sits on the gel.",
+      "risk": "Lab imagery can tip into dark UV techno if rendered timidly, and the gel does not share the 'Garden' name's metaphor.",
+      "raised": [
+        { "from": "Swiss poster wall", "raise": "One lane module governs every page; sections differ by content, never by layout." },
+        { "from": "Timetable slide rack", "raise": "Progress is a mark in a fixed cell: stained band done, hollow well not started, never color alone." },
+        { "from": "Cracktro scroller", "raise": "Prose is never boxed; only the gel slab and the widget stage are enclosed." },
+        { "from": "Cutting bench rail", "raise": "The section where you stopped carries a lab-tape flag and is re-flagged when you return." },
+        { "from": "Cyclorama dawn", "raise": "Motion runs in named phases (loaded, running, stained), each with a label and pattern." }
+      ]
+    },
+    {
+      "id": "model-pick",
+      "label": "Cozy Field Game",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "cozy life-sim games (Stardew, Animal Crossing)",
+      "thesis": "The site as a cozy game: chunky panels, Pip's dialog box, lessons as garden plots on a map.",
+      "palette": ["#2F6B3A", "#F6C945", "#7FC8F8", "#C4704A", "#FFFFFF"],
+      "materials": ["thick-outlined rounded panels", "wooden signposts", "dialog box with portrait"],
+      "viewport": "Home: an overhead garden map, each lesson a plot; Pip's dialog box sits at the bottom with a blinking advance arrow.",
+      "risk": "The most familiar direction for whimsical edu sites; it can read as a game knockoff or skew young."
+    },
+    {
+      "id": "challenger-brick",
+      "label": "Build Booklet",
+      "verdict": "competitive",
+      "lineage": "brick-toy build-instruction booklets",
+      "thesis": "Each algorithm step is a numbered build step: the tree so far ghosted, the new merge bright with an arrow to its seat.",
+      "palette": ["#5BB8E8", "#111111", "#D9362B", "#F7C531", "#FFFFFF"],
+      "materials": ["printed booklet page", "1:1 call-out boxes", "stud-grid module"],
+      "viewport": "A huge step numeral, the distance matrix as the parts inventory, the tree assembling beside it.",
+      "case": "Fuses cleanly: UPGMA steps become build steps; wins on clarity, loses on audience identification (not a biology object).",
+      "risk": "Can read like a toy brand; must avoid looking like a trademarked product.",
+      "hero": "https://impeccable.style/worlds/cards/games-toys-physics-play-brick-build-instructions-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/games-toys-physics-play-brick-build-instructions.webp"
+    },
+    {
+      "id": "challenger-swiss",
+      "label": "Swiss Poster Wall",
+      "verdict": "declined",
+      "lineage": "Swiss International Style concert posters",
+      "thesis": "One modular grid disciplines every lesson poster.",
+      "palette": ["#FFFFFF", "#111111", "#E1251B"],
+      "materials": ["unprinted poster stock", "grotesk ink"],
+      "viewport": "A grid wall of lesson posters with geometric motifs.",
+      "case": "Cool and objective: loses warmth and audience identification for bio students.",
+      "risk": "Reads austere, the opposite of approachable.",
+      "kept": "One master module governing every page.",
+      "hero": "https://impeccable.style/worlds/cards/design-canon-swiss-grid-poster-wall-hero.webp"
+    },
+    {
+      "id": "challenger-timetable",
+      "label": "Timetable Slide Rack",
+      "verdict": "declined",
+      "lineage": "1970s pocket airline timetables",
+      "thesis": "One type size; rank carried by weight, case and reversal.",
+      "palette": ["#E0A526", "#2A2E35", "#E0442B", "#2E6B4F"],
+      "materials": ["tinted glass slides", "goldenrod stock"],
+      "viewport": "A raked rack of slides along a lit bed.",
+      "case": "Raked containers fight the matrices and trees students must read.",
+      "risk": "Clever but hard to read for dense data.",
+      "kept": "State as a mark in a fixed cell.",
+      "hero": "https://impeccable.style/worlds/cards/rw-timetable-slide-rack-hero.webp"
+    },
+    {
+      "id": "challenger-cracktro",
+      "label": "Cracktro Scroller",
+      "verdict": "declined",
+      "lineage": "demoscene cracktro title screens",
+      "thesis": "Rank is depth over a black void; nothing is boxed.",
+      "palette": ["#000000", "#8A8A8A", "#F2EFE6", "#FFB000"],
+      "materials": ["bitmap type", "drifting dust fields"],
+      "viewport": "One still line of ivory text over drifting dust.",
+      "case": "Dark and cold: loses approachability and audience identification.",
+      "risk": "Reads as hacker aesthetic, not a friendly tutor.",
+      "kept": "No boxes around prose.",
+      "hero": "https://impeccable.style/worlds/cards/operate-c-cracktro-scroller-queue-hero.webp"
+    },
+    {
+      "id": "challenger-bench",
+      "label": "Cutting Bench Rail",
+      "verdict": "declined",
+      "lineage": "film editing benches",
+      "thesis": "Sections strung as frames on a perforated rail, a flag where you stopped.",
+      "palette": ["#F26A1B", "#0B0B0B", "#FFFFFF"],
+      "materials": ["film grain", "tape flags"],
+      "viewport": "A perforated select rail across an orange field.",
+      "case": "Great for progress, but film editing is foreign to bio students.",
+      "risk": "Heavy orange field fatigues over a 45-minute lesson.",
+      "kept": "A persisted flag where you stopped.",
+      "hero": "https://impeccable.style/worlds/cards/operate-a-cutting-bench-select-rail-hero.webp"
+    },
+    {
+      "id": "challenger-cyc",
+      "label": "Cyclorama Dawn",
+      "verdict": "declined",
+      "lineage": "theater lighting cycloramas",
+      "thesis": "Light phases from night to day mark progress.",
+      "palette": ["#05060A", "#2340A0", "#E58FA8", "#FFFFFF"],
+      "materials": ["light wash", "stencil cue labels"],
+      "viewport": "Horizon bands brightening as a lesson completes.",
+      "case": "Atmospheric but abstract; no hook for biology students.",
+      "risk": "Mood over clarity.",
+      "kept": "Named phases with patterns, never color alone.",
+      "hero": "https://impeccable.style/worlds/cards/stagecraft-theater-lighting-cyclorama-dawn-hero.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A clean modern learning platform, executed impeccably.",
+    "palette": ["#FFFFFF", "#1E2A4A", "#3D7BF6", "#FFD166"],
+    "materials": ["rounded cards", "flat spot illustrations"],
+    "viewport": "Course header, progress bar, lesson card grid; Pip as a friendly spot illustration.",
+    "risk": "Indistinguishable from other edu platforms; the 'too corporate' feel you want to avoid."
+  },
+  "steer": true
+}

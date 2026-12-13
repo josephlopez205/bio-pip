@@ -1,0 +1,25 @@
+To build a tree for more than two taxa, we need every pairwise distance at
+once, laid out in a **distance matrix**. It's symmetric — the distance from
+Human to Chimp is the same as Chimp to Human — so only half the cells carry
+new information.
+
+<Pip say="Two cells are already filled in. Click a '?' to compare that pair and fill it in yourself." />
+
+<DistanceMatrixBuilder dataset={{
+  taxa: ["Human", "Chimp", "Gorilla", "Orangutan", "Gibbon"],
+  sequences: {
+    Human: "ATGCGATCCGTAAGCTTACGGATCCGTAAG",
+    Chimp: "ATGCGATCCGTAAGCTTACGGATCCGTAAC",
+    Gorilla: "ATGCGATCCGTAAGCTTACGGATCCCTAAC",
+    Orangutan: "ATGCGATCCGTAAGATTACGGATACCTAAC",
+    Gibbon: "ATGCTATCCGTAAGATTACAGATACCTAGC",
+  },
+}} prefilled={2} />
+
+<Checkpoint id="distance-matrix" />
+
+<RecapCard bullets={[
+  "A distance matrix holds every pairwise distance for a set of taxa.",
+  "It's symmetric with a zero diagonal — a taxon's distance to itself is 0.",
+  "This matrix is the only input UPGMA and Neighbor-Joining need.",
+]} />

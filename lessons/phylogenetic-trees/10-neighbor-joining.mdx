@@ -1,0 +1,33 @@
+**Neighbor-Joining (NJ)** fixes UPGMA's blind spot by not assuming a
+molecular clock. Instead of picking the pair with the smallest raw
+distance, it picks the pair that minimizes a corrected score, the
+**Q-value**, which accounts for how far each taxon is from everything else:
+
+<DigDeeper title="The Q formula">
+
+$$ Q(i,j) = (n-2)\,d_{ij} - r_i - r_j $$
+
+where $n$ is the number of remaining clusters and $r_i = \sum_k d_{ik}$ is
+the total distance from $i$ to every other cluster. Subtracting $r_i$ and
+$r_j$ penalizes pairs that are each already far from everything else — so a
+pair isn't picked just for being close to each other, but for being close
+*relative to* how far out they both already are.
+
+</DigDeeper>
+
+<Pip say="Watch the Q-matrix next to the distance matrix. The smallest Q, not the smallest distance, picks the next pair." />
+
+<NjPlayground dataset="primates-mtdna" />
+
+Branch lengths are no longer a simple half-split either — NJ apportions
+them so each leaf's distance back through the tree matches the original
+matrix as closely as possible, even to a sister with a very different
+mutation rate.
+
+<Checkpoint id="neighbor-joining" />
+
+<RecapCard bullets={[
+  "NJ picks pairs by minimum Q, not minimum raw distance.",
+  "Q corrects for how far each candidate already is from everything else.",
+  "Unlike UPGMA, NJ's branch lengths don't assume both children moved equally — it recovers the right tree even with rate variation.",
+]} />

@@ -1,0 +1,19 @@
+A phylogenetic tree is a hypothesis about how species descended from common
+ancestors. Before we learn a method for building one, let's see why we need
+a method at all — intuition alone is unreliable.
+
+<Pip say="Five primates, one family tree. Can you guess the shape before we compute anything?" />
+
+<TreeGuessBoard dataset="primates-mtdna" />
+
+If your guess matched, great instinct. If not, that's the point: eyeballing
+relationships doesn't scale past a handful of obvious cases, and it gives no
+number you can defend. That's what the rest of this lesson builds.
+
+<Checkpoint id="why-trees-intro" />
+
+<RecapCard bullets={[
+  "A tree encodes hypothesized ancestry, not just similarity.",
+  "Guessing relationships by eye breaks down fast and isn't falsifiable.",
+  "We need a repeatable, numeric method — that's UPGMA and Neighbor-Joining.",
+]} />

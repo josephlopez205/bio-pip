@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "bounce-easing",
+        "value": "pip-wobble",
+        "createdAt": "2026-12-13T03:33:20.408Z",
+        "reason": "agent: literal character motion; PLAN.md 2.1 specifies a gentle wobble for Pip's oops state"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/pip/pip.css"
+        ],
+        "createdAt": "2026-12-13T03:33:20.806Z",
+        "reason": "agent: false positive; pressed bottom edge of a round button, specified by the surface brief's direction contract"
+      }
+    ]
+  }
+}

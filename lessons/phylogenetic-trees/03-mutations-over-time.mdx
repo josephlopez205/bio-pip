@@ -1,0 +1,24 @@
+Two lineages that share a recent ancestor have had less time to accumulate
+independent mutations than two that split long ago. That's the entire idea
+behind using sequence differences as a proxy for evolutionary distance.
+
+<Pip say="Press 'Let time pass' a few times and watch the two lineages drift apart, base by base." />
+
+<EvolutionSimulatorLite ancestor="ATGCGATCCGTAAGCTTACGGATCCGTAAG" />
+
+<Predict prompt="If you let time pass 20 times instead of 2, will the two lineages necessarily differ at 20 positions?">
+
+Not exactly — eventually the same site can mutate more than once (even back
+to its original base), so the number of visible differences grows slower
+than the number of real mutation events. We'll measure that gap in the next
+two sections.
+
+</Predict>
+
+<Checkpoint id="mutations-over-time" />
+
+<RecapCard bullets={[
+  "Independent mutations accumulate the longer two lineages have been separated.",
+  "Visible sequence differences are a proxy for time/distance, not a perfect one.",
+  "The same site can mutate more than once — more on this next.",
+]} />

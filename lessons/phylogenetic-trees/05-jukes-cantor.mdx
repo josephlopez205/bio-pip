@@ -1,0 +1,42 @@
+p-distance only counts sites that still look different *today*. But a site
+can mutate twice — say A→G→A — and look completely unchanged, even though
+two real substitutions happened there. The more time passes, the more this
+"hidden change" piles up, and p-distance increasingly underestimates the
+true evolutionary distance.
+
+<Pip say="The farther apart two sequences really are, the more p-distance lies to you. Jukes-Cantor tries to correct for that." />
+
+The **Jukes-Cantor correction** assumes all four bases are equally likely to
+mutate into one another, and uses that to back out an estimate of the true
+distance from the observed p:
+
+<DigDeeper title="The formula">
+
+$$ d_{JC} = -\frac{3}{4}\ln\left(1 - \frac{4}{3}p\right) $$
+
+As $p$ approaches $0.75$ (what you'd expect from totally random, unrelated
+sequences), the correction blows up — past that point there's no more
+signal left to correct.
+
+</DigDeeper>
+
+Drag the slider below to see how the gap between observed and corrected
+distance grows as sequences get more different:
+
+<JCCurvePlot />
+
+<Predict prompt="For two very similar sequences (p around 0.02), how different do you expect p and the JC-corrected distance to be?">
+
+Barely at all — with so little observed change, the chance of a hidden
+double-mutation is tiny, so $d_{JC} \approx p$. The correction only starts
+to matter once sequences have diverged substantially.
+
+</Predict>
+
+<Checkpoint id="jukes-cantor" />
+
+<RecapCard bullets={[
+  "Multiple hits at the same site make p-distance an undercount.",
+  "Jukes-Cantor corrects for this using a simple equal-rates model.",
+  "The correction matters more as sequences diverge further.",
+]} />

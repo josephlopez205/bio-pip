@@ -1,0 +1,11 @@
+{
+  "id": "rate-variation",
+  "notes": "Not sequences — a hand-built, strictly additive distance matrix. True tree is ((1,2),(3,4)); lineage 4 was given a much longer branch to show what happens when the molecular clock is violated.",
+  "taxa": ["1", "2", "3", "4"],
+  "values": [
+    [0, 2, 4, 12],
+    [2, 0, 4, 12],
+    [4, 4, 0, 10],
+    [12, 12, 10, 0]
+  ]
+}

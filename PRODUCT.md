@@ -1,0 +1,56 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Undergraduate biology students who know evolution and DNA but are new to algorithms and do not code. They work through lessons self-paced on their own devices (laptops and phones), usually outside class, after an instructor points them to the site.
+
+## Product Purpose
+
+Pip's Bio Garden is an interactive bioinformatics tutorial site. Each lesson teaches one algorithm by having the student act at every step (click, predict, fill in, step through). Success: after Lesson 1 a student can build a UPGMA tree by hand, explain the molecular-clock assumption, and say why Neighbor-Joining fixes it.
+
+## Positioning
+
+The algorithms run for real on the page: every matrix, tree, and support value the student sees is computed live from step traces, not drawn as static figures. A guide character, Pip, coaches the student through each step.
+
+## Operating Context
+
+- Self-paced study on personal laptops and phones; no accounts, progress saved in the browser.
+- Lessons are MDX sections with a predict → act → see → explain rhythm, recap cards, optional "Dig deeper" math, and a final quiz.
+- Lesson 1 (phylogenetic trees: p-distance, Jukes–Cantor, UPGMA, Neighbor-Joining, bootstrap) is the first and currently only lesson; more lessons are planned as new "plots" in the Garden.
+
+## Capabilities and Constraints
+
+- React + Vite + TypeScript, D3 for math/layout, MDX content, KaTeX math, Zustand state. Static hosting, no backend.
+- Datasets are small and simplified for teaching; they must be labeled as such.
+- Undecided: final site name, whether a classroom/projector mode is needed later, sound effects.
+
+## Brand Commitments
+
+- Name: "Pip's Bio Garden" (working name).
+- Mascot (binding): Pip, a small, round, fluffy white Maltese with a top-knot bow whose color changes per lesson (green for the trees lesson). Big dark eyes and a black button nose are the only strong-contrast features so Pip reads at 32px. Pip is the logo, the guide, and reacts to progress (idle, talking, thinking, happy, oops, celebrate, sleepy, sniffing).
+- Voice: warm, short, a little silly, never mocking; at most ~25 words per bubble. Wrong answers are met gently, never with "fail" framing.
+- Playful styling goes around the data, never into it. Data colors stay separate from decorative colors.
+- PLAN.md section 2's palette and fonts are a starting point, not binding.
+
+## Evidence on Hand
+
+- Full product plan: PLAN.md.
+- Lesson 1 content: lessons/phylogenetic-trees/*.mdx, datasets in lessons/phylogenetic-trees/datasets/.
+- No testimonials, usage data, or institutional endorsements exist; do not invent any.
+
+## Product Principles
+
+1. The student acts at every step; text is short and sits next to the visual it explains.
+2. Whimsy never hides the science: the matrix, sequence, and tree stay clear and legible.
+3. Mistakes are safe: specific, kind feedback and a path forward.
+4. Every new lesson reuses the same shell, engine, mascot, and widgets.
+
+## Accessibility & Inclusion
+
+WCAG 2.1 AA. Full keyboard use, respect for prefers-reduced-motion (animations become fades, no confetti), Pip can be minimized, color never the only signal (bases also carry letters), readable at a grade-10 reading level.

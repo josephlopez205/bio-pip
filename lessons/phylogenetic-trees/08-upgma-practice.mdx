@@ -1,0 +1,25 @@
+Same algorithm, new data, and this time you do every move: find the closest
+pair, work out how high it joins, then fill in the new group's row. Pip's own
+breed tree awaits: Maltese, Bichon, Poodle, Wolf and Fox.
+
+Each answer moves you on. Stuck? Every step has a hint, but it only opens if
+you ask.
+
+<Pip say="Your turn! Find, join, average. If you get stuck, click me and I'll open a hint." expression="idle" />
+
+<Predict prompt="Before you start: which two breeds do you expect to merge first, and why?">
+
+Maltese and Bichon are both small, fluffy companion breeds with the most
+similar sequences in this teaching dataset, so they're the likely first
+merge. Try it below and check.
+
+</Predict>
+
+<UpgmaPlayground dataset="dog-breeds" mode="practice" />
+
+<Checkpoint id="upgma-practice" />
+
+<RecapCard bullets={[
+  "The same UPGMA steps apply to any distance matrix, not just primates.",
+  "Practicing without guided hints is how you confirm you actually understood the rule, not just followed along.",
+]} />
