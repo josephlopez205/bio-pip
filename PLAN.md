@@ -97,7 +97,7 @@ Each section = a **scene**: short text (left/top), a main interactive visual (ce
 | 11 | **How sure are we? (Bootstrap)** | Press "Resample" to shuffle columns with replacement and rebuild the tree. Run 100 times fast; support % appears on nodes. Weak nodes wiggle. | `BootstrapRunner` |
 | 12 | **Final check + Garden** | 5–7 question quiz (mix of multiple choice, "click the next merge" and "which tree is right?"). Completing it plants a tree in Pip's Garden on the home page. | `Quiz`, `GardenReward` |
 
-**Sandbox (unlocked after section 7):** paste or edit up to 8 short sequences (or pick a preset), choose UPGMA/NJ, choose p-distance/JC, and step or play. Pip goes into `sniffing` mode.
+**Sandbox (always open, from the header):** paste or edit up to 8 short sequences (or pick a preset), choose UPGMA/NJ, choose p-distance/JC, and step or play. Pip goes into `sniffing` mode.
 
 ### 3.4 Pedagogy rules for every lesson
 - **Predict → act → see → explain.** Before revealing a step, ask for a prediction when it adds value.
@@ -189,7 +189,7 @@ export default defineLesson({
   prerequisites: [],                // e.g. ["what-is-dna"]
   sections: [
     { id: "why-trees", file: "01-why-trees.mdx", checkpoint: true },
-    { id: "upgma-guided", file: "07-upgma.mdx", checkpoint: true, unlocks: ["sandbox"] },
+    { id: "upgma-guided", file: "07-upgma.mdx", checkpoint: true },
     ...
   ],
   datasets: ["primates-mtdna", "dog-breeds"],

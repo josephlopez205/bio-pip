@@ -7,6 +7,7 @@ export default defineLesson({
   bowColor: "#3FA34D",
   level: "beginner",
   minutes: 45,
+  sandbox: true,
   objectives: [
     "Explain what a phylogenetic tree shows (branch lengths, nodes, root)",
     "Compute a p-distance and explain the Jukes–Cantor correction",
@@ -24,7 +25,7 @@ export default defineLesson({
     { id: "p-distance", title: "Counting differences (p-distance)", short: "p-distance", file: "04-p-distance.mdx", checkpoint: true },
     { id: "jukes-cantor", title: "Hidden mutations (Jukes–Cantor)", short: "Jukes–Cantor", file: "05-jukes-cantor.mdx", checkpoint: true },
     { id: "distance-matrix", title: "The distance matrix", short: "Matrix", file: "06-distance-matrix.mdx", checkpoint: true },
-    { id: "upgma-guided", title: "UPGMA, guided", short: "UPGMA, guided", file: "07-upgma.mdx", checkpoint: true, unlocks: ["sandbox"] },
+    { id: "upgma-guided", title: "UPGMA, guided", short: "UPGMA, guided", file: "07-upgma.mdx", checkpoint: true },
     { id: "upgma-practice", title: "UPGMA, on your own", short: "UPGMA, solo", file: "08-upgma-practice.mdx", checkpoint: true },
     { id: "when-upgma-lies", title: "When UPGMA lies", short: "UPGMA lies", file: "09-when-upgma-lies.mdx" },
     { id: "neighbor-joining", title: "Neighbor-Joining", short: "Neighbor-Joining", file: "10-neighbor-joining.mdx", checkpoint: true },

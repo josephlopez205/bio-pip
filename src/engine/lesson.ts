@@ -6,7 +6,6 @@ export interface LessonSection {
   short: string;
   file: string;
   checkpoint?: boolean;
-  unlocks?: string[];
 }
 
 /** A scientific article worth reading after the lesson. */
@@ -39,6 +38,8 @@ export interface LessonManifest {
   datasets: string[];
   glossary: string[];
   readings: Reading[];
+  /** The lesson has a free-play page, supplied in src/app/SandboxPage.tsx. */
+  sandbox?: boolean;
 }
 
 /** A lesson that's planned but not written yet: shown as an unloaded well on the gel. */

@@ -2,12 +2,10 @@ import { lazy, Suspense, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { usePipStore } from "@/engine/pipStore";
 import { useLessonStore } from "@/engine/lessonStore";
-import { isSectionDone, useProgressStore } from "@/engine/progressStore";
-import { IconArrowRight } from "@/lib/icons";
-import { getLesson, sandboxGate } from "./lessons";
+import { getLesson } from "./lessons";
 import { NotFound } from "./NotFound";
 
-/** Each lesson with a section that unlocks "sandbox" supplies its own. */
+/** Each lesson with `sandbox: true` in its manifest supplies its own. Open to everyone, from the start. */
 const sandboxes: Record<string, ReturnType<typeof lazy>> = {
   "phylogenetic-trees": lazy(() =>
     import("../../lessons/phylogenetic-trees/widgets/Sandbox").then((m) => ({ default: m.Sandbox }))
@@ -17,10 +15,6 @@ const sandboxes: Record<string, ReturnType<typeof lazy>> = {
 export function SandboxPage() {
   const { slug } = useParams<{ slug: string }>();
   const lesson = slug ? getLesson(slug) : undefined;
-  const gate = lesson ? sandboxGate(lesson) : undefined;
-  const open = useProgressStore((s) =>
-    lesson && gate ? isSectionDone(s.completedSections, lesson.slug, gate.id) : false
-  );
   const Sandbox = slug ? sandboxes[slug] : undefined;
 
   useEffect(() => {
@@ -35,28 +29,18 @@ export function SandboxPage() {
     };
   }, []);
 
-  if (!lesson || !gate || !Sandbox) return <NotFound what="sandbox" />;
+  if (!lesson?.sandbox || !Sandbox) return <NotFound what="sandbox" />;
 
   return (
     <div className="sandbox-page">
       <h1>Sandbox</h1>
-      {open ? (
-        <>
-          <p className="glossary-lede">No right answers here. Edit the DNA and see how the tree responds.</p>
-          <Suspense fallback={<p className="loading">Pouring the gel…</p>}>
-            <Sandbox />
-          </Suspense>
-        </>
-      ) : (
-        <>
-          <p className="glossary-lede">
-            The sandbox opens once you finish <strong>{gate.title}</strong>, so you’ll know what you’re looking at.
-          </p>
-          <Link className="btn btn--primary" to={`/lessons/${lesson.slug}/${gate.id}`}>
-            Go to {gate.short} <IconArrowRight />
-          </Link>
-        </>
-      )}
+      <p className="glossary-lede">
+        No right answers here. Edit the DNA and see how the tree responds. New to this?{" "}
+        <Link to={`/lessons/${lesson.slug}`}>Start with the lesson</Link>.
+      </p>
+      <Suspense fallback={<p className="loading">Pouring the gel…</p>}>
+        <Sandbox />
+      </Suspense>
     </div>
   );
 }

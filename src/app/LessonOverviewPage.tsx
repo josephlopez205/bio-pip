@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { useProgressStore } from "@/engine/progressStore";
 import type { LessonManifest } from "@/engine/lesson";
 import { IconArrowRight, IconClock, IconPipette, IconReset } from "@/lib/icons";
-import { getLesson, sandboxGate } from "./lessons";
+import { getLesson } from "./lessons";
 import { useLessonProgress } from "./useLessonProgress";
 import { NotFound } from "./NotFound";
 
@@ -15,7 +15,6 @@ export function LessonOverviewPage() {
 
 function Overview({ lesson }: { lesson: LessonManifest }) {
   const p = useLessonProgress(lesson);
-  const gate = sandboxGate(lesson);
   const resetLesson = useProgressStore((s) => s.resetLesson);
 
   return (
@@ -45,7 +44,7 @@ function Overview({ lesson }: { lesson: LessonManifest }) {
               </>
             )}
           </Link>
-          {gate && p.isDone(gate.id) && (
+          {lesson.sandbox && (
             <Link className="btn" to={`/lessons/${lesson.slug}/sandbox`}>
               Open the sandbox
             </Link>

@@ -16,11 +16,6 @@ export function getLesson(slug: string): LessonManifest | undefined {
   return lessons.find((l) => l.slug === slug);
 }
 
-/** The section that has to be finished before the lesson's sandbox opens, if it has one. */
-export function sandboxGate(lesson: LessonManifest): LessonSection | undefined {
-  return lesson.sections.find((s) => s.unlocks?.includes("sandbox"));
-}
-
 export function sectionIndex(lesson: LessonManifest, sectionId: string): number {
   return lesson.sections.findIndex((s) => s.id === sectionId);
 }
