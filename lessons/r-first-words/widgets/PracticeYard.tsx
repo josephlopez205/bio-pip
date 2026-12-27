@@ -4,10 +4,10 @@ import { useProgressStore } from "@/engine/progressStore";
 import { useSettingsStore } from "@/engine/settingsStore";
 import { withCode } from "@/lib/withCode";
 import { PipFigure } from "@/pip/PipFigure";
-import { useRStatus, wakeR } from "@/r/session";
+import { useRStatus, useWakeR, wakeR } from "@/r/session";
 import type { Mode, RTask } from "@/r/task";
 import { CodeTask } from "@/widgets/CodeTask";
-import { R_SIZE } from "@/widgets/WakeR";
+import { R_SIZE } from "@/widgets/RNote";
 import { drills } from "../drills";
 
 const HELP: Array<{ id: Mode; name: string }> = [
@@ -22,6 +22,7 @@ const fresh = (skill: string): RTask => (drills.find((d) => d.id === skill) ?? d
 /** Endless practice for one skill or a mix of all of them, with as much help as you like. */
 export function PracticeYard() {
   const status = useRStatus((s) => s.status);
+  useWakeR(true);
   const [skill, setSkill] = useState(MIX);
   const [mode, setMode] = useState<Mode>("gap");
   const [task, setTask] = useState(() => fresh(MIX));
@@ -30,14 +31,16 @@ export function PracticeYard() {
   if (status !== "awake")
     return (
       <div className="yard-wake">
-        <p>
+        <p role="status">
           {status === "failed"
             ? "R couldn’t load. Check your connection and try again."
-            : `Practice runs on real R. Waking it downloads about ${R_SIZE}, and your browser usually keeps it.`}
+            : `R is waking up. The first time, it downloads about ${R_SIZE}, which can take a minute.`}
         </p>
-        <button type="button" className="btn btn--main btn--go" disabled={status === "waking"} onClick={() => void wakeR().catch(() => {})}>
-          {status === "waking" ? "Waking R…" : status === "failed" ? "Try again" : "Wake up R"}
-        </button>
+        {status === "failed" && (
+          <button type="button" className="btn btn--main btn--go" onClick={() => void wakeR().catch(() => {})}>
+            Try again
+          </button>
+        )}
       </div>
     );
 

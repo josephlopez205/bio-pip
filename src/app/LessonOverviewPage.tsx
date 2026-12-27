@@ -3,6 +3,7 @@ import { useProgressStore } from "@/engine/progressStore";
 import { burrowPath, type LessonManifest } from "@/engine/lesson";
 import { ReadingList } from "@/content/FurtherReading";
 import { IconClock, IconReset } from "@/lib/icons";
+import { R_SIZE } from "@/widgets/RNote";
 import { getLesson } from "./lessons";
 import { useLessonProgress } from "./useLessonProgress";
 import { NotFound } from "./NotFound";
@@ -44,6 +45,7 @@ function Overview({ lesson }: { lesson: LessonManifest }) {
           </Link>
         )}
       </div>
+      {lesson.coding && <p>R starts by itself when you open a section. The first time, it downloads about {R_SIZE}.</p>}
 
       <section aria-labelledby="objectives-h">
         <h2 id="objectives-h">By the end, you can…</h2>

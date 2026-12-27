@@ -4,12 +4,12 @@ import { useRun, useRunBar } from "@/content/runContext";
 import { engineEvents } from "@/engine/eventBus";
 import { IconReset } from "@/lib/icons";
 import { explainError, type Explained } from "@/r/friendlyErrors";
-import { mayWakeR, RStuck, runR, useRStatus, wakeR } from "@/r/session";
+import { RStuck, runR, useRStatus } from "@/r/session";
 import { fromTiles, GAP, tilesFor, toTiles, gapAnswer, type Mode, type RTask } from "@/r/task";
 import type { RResult, Stored } from "@/r/types";
 import { RInput, RKeys } from "./RInput";
 import { Compare, describePlot, RAnswer, Shelf } from "./RPanels";
-import { RAsleepNote } from "./WakeR";
+import { RNote } from "./RNote";
 import { WordList } from "./WordList";
 
 interface CodeTaskProps {
@@ -38,7 +38,7 @@ export function CodeTask({ task, mode: asked, round, progress = [0, 1], onDone }
   const run = useRun();
   const status = useRStatus((s) => s.status);
   const saved = getOutcome(task.id);
-  const rUp = status === "awake" || status === "waking" || (status === "asleep" && mayWakeR());
+  const rUp = status !== "failed";
 
   const [chosenMode, setMode] = useState<Mode>(asked ?? task.mode);
   // Tiles work from saved answers. Anything typed needs real R.
@@ -60,11 +60,6 @@ export function CodeTask({ task, mode: asked, round, progress = [0, 1], onDone }
   const [shown, setShown] = useState(false);
   const [before, setBefore] = useState<Stored[]>(saved?.before ?? []);
   const [want, setWant] = useState<RResult | undefined>(saved?.lines[task.solution]);
-
-  // They've said yes to the download before, so have R ready.
-  useEffect(() => {
-    if (chosenMode !== "tiles" && status === "asleep" && mayWakeR()) void wakeR().catch(() => {});
-  }, [chosenMode, status]);
 
   // Practice drills are new every time, so ask R what the answer should look like.
   useEffect(() => {
@@ -115,9 +110,9 @@ export function CodeTask({ task, mode: asked, round, progress = [0, 1], onDone }
     if (busy) return;
     if (blank) return run.say("hint", mode === "tiles" ? "Tap a tile to start the line." : "Type something first. A guess is fine!");
     // Tiles have saved answers, so nobody waits for a slow download.
-    const known = mode === "tiles" && status !== "awake" ? saved?.lines[code] : undefined;
-    if (known) return settle(known);
-    if (!rUp) {
+    if (mode === "tiles" && status !== "awake" && (saved || !rUp)) {
+      const known = saved?.lines[code];
+      if (known) return settle(known);
       setMisses((m) => m + 1);
       return run.say("no", "That order doesn’t get us there. Read the goal again, then take a tile out and try another.");
     }
@@ -165,7 +160,14 @@ export function CodeTask({ task, mode: asked, round, progress = [0, 1], onDone }
   return (
     <div className="code-task">
       {round && <span className="tag code-round">{round}</span>}
-      {!rUp && chosenMode !== "tiles" && <RAsleepNote />}
+      {status !== "awake" && chosenMode !== "tiles" && !solved && (
+        <RNote
+          onTiles={() => {
+            setMode("tiles");
+            changed();
+          }}
+        />
+      )}
 
       <div className="code-card">
         {mode === "type" && <RInput value={line} onChange={edit} onEnter={pressEnter} label="Your line of R" disabled={solved} />}

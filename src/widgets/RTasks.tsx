@@ -43,7 +43,8 @@ export function RWatch({ id }: { id: string }) {
   const [ran, setRan] = useState(false);
 
   // A saved answer can't hold a picture, so let R draw it if it's awake.
-  const draws = !!lines[example.code].plot && useRStatus.getState().status === "awake";
+  const awake = useRStatus((s) => s.status === "awake");
+  const draws = awake && !!lines[example.code].plot;
   useEffect(() => {
     if (draws) runR({ code: example.code, setup: example.setup }).then(setLive, () => {});
   }, [draws, example]);

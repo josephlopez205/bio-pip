@@ -6,6 +6,7 @@ import { useProgressStore } from "@/engine/progressStore";
 import { mdxComponents } from "@/content/mdxComponents";
 import { loadSectionComponent } from "@/content/loadSection";
 import { SectionContext } from "@/content/runContext";
+import { useWakeR } from "@/r/session";
 import { getLesson } from "./lessons";
 import { NotFound } from "./NotFound";
 
@@ -21,6 +22,7 @@ export function SectionPage() {
 /** One section, full screen. The lesson file supplies the moves; <Dig> runs them. */
 function Section({ lesson, section }: { lesson: LessonManifest; section: LessonSection }) {
   const visitSection = useProgressStore((s) => s.visitSection);
+  useWakeR(!!lesson.coding);
 
   useEffect(() => {
     visitSection(lesson.slug, section.id);
