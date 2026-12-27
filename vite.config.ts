@@ -20,6 +20,8 @@ export default defineConfig({
     }),
     react(),
   ],
+  // Loaded on demand. Found late, it would make the dev server reload the page while R is waking up.
+  optimizeDeps: { include: ["webr"] },
   resolve: {
     alias: {
       "@": path.resolve(root, "./src"),

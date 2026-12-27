@@ -9,5 +9,6 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    poolOptions: { forks: { execArgv: ["--import", "./tests/windows-paths.mjs"] } },
   },
 });

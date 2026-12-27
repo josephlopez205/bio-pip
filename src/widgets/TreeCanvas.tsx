@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { hierarchy, tree as d3tree } from "d3-hierarchy";
 import type { TreeNode } from "@/algorithms/tree";
+import { AnimalFace } from "./AnimalFace";
 
 /** A tree node whose children may be a pair (a real tree) or many (a forest / NJ's star). */
 export interface TreeLike {
@@ -13,7 +14,8 @@ export interface TreeLike {
 
 interface TreeCanvasProps {
   root: TreeLike | TreeNode;
-  layout?: "rectangular" | "radial";
+  /** down: animals on the grass, ancestors below, as deep as their height. */
+  layout?: "rectangular" | "radial" | "down";
   width?: number;
   height?: number;
   /** clade key (sorted members joined by ",") -> support fraction */
@@ -111,6 +113,32 @@ function layoutRectangular(
   return out;
 }
 
+const SKY = 82;
+const SOIL_END = 30;
+
+/** Same tree, dug instead of drawn sideways: leaves on the surface, the root deepest. */
+function layoutDown(root: TreeLike, width: number, height: number, opts: { maxHeight?: number; leafOrder?: string[] }): Placed[] {
+  const leaves = opts.leafOrder ?? leavesOf(root);
+  const col = width / leaves.length;
+  const maxH = opts.maxHeight ?? root.height;
+  const out: Placed[] = [];
+  const visit = (node: TreeLike, parent: Placed | null): Placed => {
+    const isForest = node.id === "__forest";
+    const placed: Placed = { node, key: cladeKeyOf(node.members), x: 0, y: SKY + 8 + ((height - SKY - 8 - SOIL_END) * node.height) / (maxH || 1), parent };
+    if (!isForest) out.push(placed);
+    if (!node.children) {
+      placed.x = col * (leaves.indexOf(node.id) + 0.5);
+      placed.y = SKY;
+    } else {
+      const kids = node.children.map((c) => visit(c, isForest ? null : placed));
+      placed.x = kids.reduce((s, k) => s + k.x, 0) / kids.length;
+    }
+    return placed;
+  };
+  visit(root, null);
+  return out;
+}
+
 function hasAllLengths(node: TreeLike): boolean {
   if (!node.children) return true;
   if (!node.branchLengths || node.branchLengths.length !== node.children.length) return false;
@@ -172,15 +200,17 @@ function layoutRadial(root: TreeLike, width: number, height: number): Placed[] {
   }
 
   const h = hierarchy<TreeLike>(root, (d) => d.children);
-  const laid = d3tree<TreeLike>().size([2 * Math.PI, Math.min(width, height) / 2 - 52])(h);
+  const laid = d3tree<TreeLike>().size([2 * Math.PI, 1])(h);
+  // An ellipse, so the star uses the width and labels keep clear of each other.
+  const [rx, ry] = [width / 2 - 96, height / 2 - 26];
   const map = new Map<unknown, Placed>();
   laid.each((n) => {
     const angle = n.x - Math.PI / 2;
     const placed: Placed = {
       node: n.data,
       key: cladeKeyOf(n.data.members),
-      x: cx + n.y * Math.cos(angle),
-      y: cy + n.y * Math.sin(angle),
+      x: cx + rx * n.y * Math.cos(angle),
+      y: cy + ry * n.y * Math.sin(angle),
       angle,
       parent: n.parent ? map.get(n.parent)! : null,
     };
@@ -197,7 +227,7 @@ function layoutRadial(root: TreeLike, width: number, height: number): Placed[] {
 export function TreeCanvas({
   root,
   layout = "rectangular",
-  width = 480,
+  width = layout === "down" ? 380 : 480,
   height = 300,
   supportLabels,
   nodeLabels,
@@ -216,7 +246,9 @@ export function TreeCanvas({
     () =>
       layout === "radial"
         ? layoutRadial(shown, width, height)
-        : layoutRectangular(shown, width, height, { scaled, maxHeight, leafOrder }),
+        : layout === "down"
+          ? layoutDown(shown, width, height, { maxHeight, leafOrder })
+          : layoutRectangular(shown, width, height, { scaled, maxHeight, leafOrder }),
     [shown, layout, width, height, scaled, maxHeight, leafOrder]
   );
 
@@ -234,6 +266,9 @@ export function TreeCanvas({
   // An NJ tree has no root: the last join is just a point along one edge, so don't mark it.
   const isFakeRoot = (p: Placed) => layout === "radial" && !p.parent && p.node.children?.length === 2;
 
+  const down = layout === "down";
+  const faceSize = Math.min(48, width / leavesOf(shown).length - 8);
+
   const isFresh = (p: Placed) => !!freshClade && p.key === freshClade;
 
   return (
@@ -241,10 +276,17 @@ export function TreeCanvas({
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className={`tree-svg tree-svg--${layout}`}
-        style={{ maxWidth: width * 1.25 }}
+        style={{ maxWidth: width * 1.35 }}
         role={rotatable ? "group" : "img"}
         aria-label={`${label}: ${describe(shown)}`}
       >
+        {down && (
+          <g aria-hidden="true">
+            <rect width={width} height={SKY} className="tree-sky" />
+            <rect y={SKY} width={width} height={height - SKY} className="tree-rock" />
+            <rect y={SKY - 2} width={width} height={9} className="tree-grass" />
+          </g>
+        )}
         <g className="tree-links">
           {placed
             .filter((p) => p.parent)
@@ -253,7 +295,9 @@ export function TreeCanvas({
               const d =
                 layout === "radial"
                   ? `M${s.x},${s.y}L${p.x},${p.y}`
-                  : `M${s.x},${s.y}L${s.x},${p.y}L${p.x},${p.y}`;
+                  : down
+                    ? `M${s.x},${s.y}L${p.x},${s.y}L${p.x},${p.y}`
+                    : `M${s.x},${s.y}L${s.x},${p.y}L${p.x},${p.y}`;
               return (
                 <path
                   key={p.key}
@@ -275,7 +319,16 @@ export function TreeCanvas({
           const canRotate = rotatable && !isLeaf;
           return (
             <g key={p.key} className={cls} style={{ transform: `translate(${p.x}px, ${p.y}px)` }}>
-              {isLeaf ? (
+              {isLeaf && down ? (
+                <>
+                  <g transform={`translate(${-faceSize / 2} ${-28 - faceSize})`}>
+                    <AnimalFace name={p.node.id} size={faceSize} />
+                  </g>
+                  <text y={-11} textAnchor="middle" className="tree-leaf">
+                    {p.node.id}
+                  </text>
+                </>
+              ) : isLeaf ? (
                 <>
                   <circle r={4} className="tree-dot" />
                   <text x={outward ? -10 : 10} y={5} textAnchor={outward ? "end" : "start"} className="tree-leaf">
@@ -296,16 +349,16 @@ export function TreeCanvas({
                     }
                   }}
                 >
-                  <circle r={18} className="tree-hit" />
-                  <circle r={8} className="tree-dot tree-dot--knob" />
+                  <circle r={24} className="tree-hit" />
+                  <circle r={11} className="tree-dot tree-dot--knob" />
                 </g>
               ) : (
                 !isFakeRoot(p) && <circle r={4.5} className="tree-dot" />
               )}
               {badge !== undefined && (
                 <g className="tree-support">
-                  <rect x={-21} y={-29} width={42} height={20} rx={5} />
-                  <text y={-14.5} textAnchor="middle">
+                  <rect x={-24} y={-13} width={48} height={25} rx={8} />
+                  <text y={5} textAnchor="middle">
                     {badge}
                   </text>
                 </g>
@@ -322,8 +375,8 @@ export function TreeCanvas({
       {rotatable && (
         <figcaption className="tree-caption" aria-live="polite">
           {lastFlip
-            ? `Spun the node joining ${lastFlip}. Same relationships, different picture.`
-            : "Click a round joint to spin its branches."}
+            ? `You spun the joint of ${lastFlip}. Same relatives, different picture.`
+            : "Tap a round joint to spin its branches."}
         </figcaption>
       )}
     </figure>

@@ -1,15 +1,13 @@
 export type EngineEvent =
   /**
    * The student did something right. `final` means the section's task is
-   * finished (completes the section's <Checkpoint>); without it, it's a single
-   * good move (Pip cheers, nothing is recorded).
+   * finished (it unlocks Continue on the current <Move>); without it, it's a
+   * single good answer (Pip cheers, nothing is recorded).
    */
-  | { type: "action:correct"; checkpointId?: string; final?: boolean; say?: string }
-  | { type: "action:wrong"; checkpointId?: string; detail?: string; say?: string }
-  | { type: "step:advance"; stepIndex: number }
-  | { type: "section:complete"; sectionId: string }
-  | { type: "hint:request" }
-  | { type: "idle" };
+  | { type: "action:correct"; final?: boolean; say?: string }
+  | { type: "action:wrong"; say?: string }
+  /** One round of an algorithm is done, e.g. a UPGMA merge. Counts toward the day's goal. */
+  | { type: "round" };
 
 type Listener = (e: EngineEvent) => void;
 

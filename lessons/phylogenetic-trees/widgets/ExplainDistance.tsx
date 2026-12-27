@@ -1,7 +1,6 @@
-import type { ReactNode } from "react";
 import type { Alignment, DistanceMatrix } from "@/algorithms/types";
 import { Matrix } from "@/widgets/Matrix";
-import { SequenceView } from "@/widgets/SequenceView";
+import { AlignedSequences } from "@/widgets/SequenceView";
 
 interface ExplainDistanceProps {
   alignment: Alignment;
@@ -16,12 +15,6 @@ interface ExplainDistanceProps {
   /** Numbers are whole counts of differing letters, not fractions. */
   counts: boolean;
   distance: "p" | "jc";
-  /** Leave the final answer as "?", for the prediction question. */
-  hideResult?: boolean;
-  /** Keep the working to the starting grid alone, so the student picks out the pairs. */
-  hideWork?: boolean;
-  /** Shown under the sum (the answer form). */
-  children?: ReactNode;
 }
 
 /**
@@ -38,9 +31,6 @@ export function ExplainDistance({
   fmt,
   counts,
   distance,
-  hideResult,
-  hideWork,
-  children,
 }: ExplainDistanceProps) {
   const at = (t: string) => original.taxa.indexOf(t);
   const between = (x: string, y: string) => original.values[at(x)][at(y)];
@@ -52,12 +42,12 @@ export function ExplainDistance({
     const p = diff / sites.length;
     return (
       <div className="explain">
-        <div className="seq-block" tabIndex={0} role="group" aria-label="Aligned sequences">
-          <span className="seq-name">{a[0]}</span>
-          <SequenceView label={a[0]} sequence={sa} compareTo={sb} ruler />
-          <span className="seq-name">{b[0]}</span>
-          <SequenceView label={b[0]} sequence={sb} compareTo={sa} />
-        </div>
+        <AlignedSequences
+          rows={[
+            { name: a[0], sequence: sa, compareTo: sb },
+            { name: b[0], sequence: sb, compareTo: sa },
+          ]}
+        />
         <p>
           <strong>
             {diff} underlined {diff === 1 ? "letter differs" : "letters differ"}
@@ -78,40 +68,30 @@ export function ExplainDistance({
   return (
     <div className={`explain${isStart ? "" : " explain--split"}`}>
       <div className="explain-main">
-        {hideWork ? (
-          <p>Find the numbers you need in the starting grid, then type their average.</p>
-        ) : (
-          <>
-            <p>To measure from a group, look up every pair and take the average:</p>
-            <ul className="explain-pairs">
-              {pairs.map((q) => (
-                <li key={`${q.x}-${q.y}`} className="explain-pair">
-                  {q.x} to {q.y} <strong className="tabular">{fmt(q.d)}</strong>
-                </li>
-              ))}
-            </ul>
-            <p className="explain-sum tabular">
-              ({pairs.map((q) => fmt(q.d)).join(" + ")}) ÷ {pairs.length} ={" "}
-              <strong>{hideResult ? "?" : fmt(mean)}</strong>
-            </p>
-          </>
-        )}
-        {children}
+        <p>To measure from a group, look up every pair and take the average:</p>
+        <ul className="explain-pairs">
+          {pairs.map((q) => (
+            <li key={`${q.x}-${q.y}`} className="explain-pair">
+              {q.x} to {q.y} <strong className="tabular">{fmt(q.d)}</strong>
+            </li>
+          ))}
+        </ul>
+        <p className="explain-sum tabular">
+          ({pairs.map((q) => fmt(q.d)).join(" + ")}) ÷ {pairs.length} = <strong>{fmt(mean)}</strong>
+        </p>
       </div>
       {!isStart && (
         <div className="explain-start">
-          <p>
-            <span className="tape">Starting grid</span>
-          </p>
+          <h4>Starting grid</h4>
           <Matrix
             compact
             labels={original.taxa}
             values={original.values}
-            sources={hideWork ? undefined : pairs.map((q) => [at(q.x), at(q.y)])}
+            sources={pairs.map((q) => [at(q.x), at(q.y)])}
             formatCell={fmt}
             caption="Starting grid, before anything joined"
           />
-          {!hideWork && <p className="explain-from">Outlined: the numbers in this average.</p>}
+          <p className="explain-from">Outlined: the numbers in this average.</p>
         </div>
       )}
     </div>

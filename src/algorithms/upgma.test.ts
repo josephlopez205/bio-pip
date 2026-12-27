@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { upgmaTrace, upgmaLessonTrace, upgmaFinalTree } from "./upgma";
+import { buildDistanceMatrix, pDistance } from "./distance";
+import { getDataset } from "@/app/datasets";
 import type { DistanceMatrix } from "./types";
 
 // Classic textbook example (A,B,C,D)
@@ -56,5 +58,26 @@ describe("upgmaLessonTrace", () => {
   it("keeps the chosen pair marked while joining, but not while averaging", () => {
     expect(steps[2].highlight).toEqual(steps[1].highlight);
     expect(steps[3].highlight).toBeUndefined();
+  });
+});
+
+describe("the primate lesson data", () => {
+  // The tree has to match the one drawn in "Reading a tree".
+  it("joins Gorilla, then Orangutan, then Gibbon, with only the first round tied", () => {
+    const steps = upgmaTrace(buildDistanceMatrix(getDataset("primates-mtdna"), pDistance));
+    const groups = steps.filter((s) => s.kind === "merge").map((s) => [...s.state.clusters.slice(-1)[0]!.members].sort().join());
+    expect(groups).toEqual([
+      "Chimp,Human",
+      "Chimp,Gorilla,Human",
+      "Chimp,Gorilla,Human,Orangutan",
+      "Chimp,Gibbon,Gorilla,Human,Orangutan",
+    ]);
+    const ties = steps
+      .filter((s) => s.kind === "find-min")
+      .map(({ state: { distances: d } }) => {
+        const pairs = d.flatMap((row, i) => row.slice(i + 1));
+        return pairs.filter((v) => Math.abs(v - Math.min(...pairs)) < 1e-9).length;
+      });
+    expect(ties).toEqual([2, 1, 1, 1]);
   });
 });

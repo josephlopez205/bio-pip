@@ -1,0 +1,63 @@
+<Dig>
+
+<Move title="Warm-up: store a weight">
+
+<RTasks ids="recall-waffle" />
+
+</Move>
+
+<Move title="Watch it work">
+
+<RWatch id="watch-text" />
+
+</Move>
+
+<Move title="What if the quotes go missing?">
+
+<RWatch id="watch-no-quotes" />
+
+</Move>
+
+<Move title="Your turn: quotes or no quotes?">
+
+<RTasks ids="text-fix text-pup text-cream text-maths text-type text-look" />
+
+</Move>
+
+<Move title="What is R telling you?" ask="You wanted to store the word Waffle, and R said this:">
+
+```r
+Error: object 'Waffle' not found
+```
+
+<Pick
+  answer={2}
+  yes="Yes. Add the quotes and it works."
+  hint="“Object” is R’s word for something it has stored."
+  options={[
+    { text: "Waffle isn’t a real word, so R won’t take it", note: "R doesn’t check spelling. Any text is fine, as long as it has quotes." },
+    { text: "R is broken and needs a restart", note: "R is fine. It’s telling you which part it couldn’t follow." },
+    { text: "R looked for something stored as Waffle and found nothing" },
+  ]}
+>
+
+You’ll meet this error a lot, and so does everyone who uses R. Ask yourself
+two things. Should this word have quotes? If it’s a name, have I stored it yet?
+
+</Pick>
+
+</Move>
+
+<Move title="Take home">
+
+<RecapCard bullets={[
+  "`\"brown\"` with quotes is text. `brown` without them is a name.",
+  "“Object not found” means R has nothing stored under that name.",
+  "Numbers you calculate with don’t get quotes.",
+]} />
+
+</Move>
+
+<Checkpoint id="words-need-quotes" />
+
+</Dig>

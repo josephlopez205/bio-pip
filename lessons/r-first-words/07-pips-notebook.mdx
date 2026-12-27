@@ -1,0 +1,44 @@
+<Dig>
+
+<Move title="Which line gives the average weight?" ask="Nothing new in this section. It’s all things you can already do.">
+
+<Pick
+  code
+  answer={2}
+  yes="Yes. Function, round brackets, row."
+  hint="Capitals and brackets both matter."
+  options={[
+    { text: "Mean(weights)", note: "R is fussy about capitals. It only knows mean, all in small letters." },
+    { text: "mean weights", note: "A function needs round brackets around what it works on." },
+    { text: "mean(weights)" },
+  ]}
+/>
+
+</Move>
+
+<Move title="Fill Pip’s page">
+
+<RTasks ids="nb-store nb-min nb-range nb-average" />
+
+</Move>
+
+<Move title="Finish the page">
+
+<RTasks ids="nb-kilos nb-comma nb-names" />
+
+</Move>
+
+<Move title="Take home">
+
+<RecapCard bullets={[
+  "A function’s answer can be stored, or used in a sum.",
+  "You now have the pieces for most first questions about data.",
+]} />
+
+<Notebook />
+
+</Move>
+
+<Checkpoint id="pips-notebook" />
+
+</Dig>

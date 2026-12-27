@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { engineEvents } from "@/engine/eventBus";
 import { IconClock, IconReset } from "@/lib/icons";
-import { SequenceView } from "@/widgets/SequenceView";
+import { AlignedSequences } from "@/widgets/SequenceView";
 
 const BASES = ["A", "C", "G", "T"];
+const PER_PRESS = 2;
+const ENOUGH = 5;
 
 function mutate(seq: string, times: number): string {
   const out = [...seq];
@@ -17,84 +19,72 @@ function mutate(seq: string, times: number): string {
 
 const diffs = (a: string, b: string) => [...a].filter((c, i) => c !== b[i]).length;
 
-interface EvolutionSimulatorLiteProps {
-  ancestor: string;
-}
-
 /**
  * "Let time pass": one ancestor splits into two lineages, each collecting
- * random point mutations. Counts what actually happened next to what you
- * can still see, which is the seed of the Jukes–Cantor section.
+ * random mutations. Counts what actually happened next to what you can still
+ * see, which is the seed of the Jukes–Cantor section.
  */
-export function EvolutionSimulatorLite({ ancestor }: EvolutionSimulatorLiteProps) {
+export function EvolutionSimulatorLite({ ancestor }: { ancestor: string }) {
   const [a, setA] = useState(ancestor);
   const [b, setB] = useState(ancestor);
-  const [rate, setRate] = useState(1);
-  const [hits, setHits] = useState(0);
   const [ticks, setTicks] = useState(0);
+  const hits = ticks * PER_PRESS * 2;
+  const seen = diffs(a, b);
 
   const pass = () => {
-    setA((s) => mutate(s, rate));
-    setB((s) => mutate(s, rate));
-    setHits((h) => h + rate * 2);
-    const next = ticks + 1;
-    setTicks(next);
-    if (next === 5) {
-      engineEvents.emit({
-        type: "action:correct",
-        final: true,
-        say: "Look at the two counts. Some mutations have already covered up older ones!",
-      });
-    }
-  };
-
-  const reset = () => {
-    setA(ancestor);
-    setB(ancestor);
-    setHits(0);
-    setTicks(0);
+    const [na, nb] = [mutate(a, PER_PRESS), mutate(b, PER_PRESS)];
+    setA(na);
+    setB(nb);
+    setTicks(ticks + 1);
+    if (ticks + 1 !== ENOUGH) return;
+    const [happened, visible] = [ENOUGH * PER_PRESS * 2, diffs(na, nb)];
+    engineEvents.emit({
+      type: "action:correct",
+      final: true,
+      say:
+        visible < happened
+          ? `${happened} mutations happened, but only ${visible} show. The rest are hidden, because some hit the same letters.`
+          : `${happened} mutations, and all of them show. Keep going and some will start to land on top of each other.`,
+    });
   };
 
   return (
-    <section className="stage slab" aria-label="Mutation simulator">
-      <div className="seq-block" tabIndex={0} role="group" aria-label="Aligned sequences">
-        <span className="seq-name">Ancestor</span>
-        <SequenceView label="Ancestor" sequence={ancestor} ruler />
-        <span className="seq-name">Lineage A</span>
-        <SequenceView label="Lineage A" sequence={a} compareTo={ancestor} />
-        <span className="seq-name">Lineage B</span>
-        <SequenceView label="Lineage B" sequence={b} compareTo={ancestor} />
-      </div>
+    <div className="stage" role="group" aria-label="Mutation simulator">
+      <dl className="numbers" aria-live="polite">
+        <div>
+          <dt>Mutations that happened</dt>
+          <dd>{hits}</dd>
+        </div>
+        <div>
+          <dt>Differences you can see</dt>
+          <dd>{seen}</dd>
+        </div>
+      </dl>
       <div className="stage-bar">
         <button type="button" className="btn btn--primary" onClick={pass}>
           <IconClock /> Let time pass
         </button>
-        <label className="slider slider--inline">
-          <span>
-            Mutations per lineage <output className="tabular">{rate}</output>
-          </span>
-          <input type="range" min={1} max={5} value={rate} onChange={(e) => setRate(Number(e.target.value))} />
-        </label>
         {ticks > 0 && (
-          <button type="button" className="btn btn--small btn--quiet" onClick={reset}>
-            <IconReset size={18} /> Reset
+          <button
+            type="button"
+            className="btn btn--quiet"
+            onClick={() => {
+              setA(ancestor);
+              setB(ancestor);
+              setTicks(0);
+            }}
+          >
+            <IconReset size={18} /> Start over
           </button>
         )}
       </div>
-      <dl className="readout-values readout-values--row" aria-live="polite">
-        <div>
-          <dt>Mutations that happened</dt>
-          <dd className="tabular">{hits}</dd>
-        </div>
-        <div>
-          <dt>Differences you can see (A vs B)</dt>
-          <dd className="tabular">{diffs(a, b)}</dd>
-        </div>
-        <div>
-          <dt>Generations</dt>
-          <dd className="tabular">{ticks}</dd>
-        </div>
-      </dl>
-    </section>
+      <AlignedSequences
+        rows={[
+          { name: "Ancestor", sequence: ancestor },
+          { name: "Lineage A", sequence: a, compareTo: ancestor },
+          { name: "Lineage B", sequence: b, compareTo: ancestor },
+        ]}
+      />
+    </div>
   );
 }

@@ -1,0 +1,75 @@
+<Dig>
+
+<Move title="Warm-up: which line stores a word?">
+
+<Pick
+  code
+  answer={1}
+  yes="Yes. A bare name, an arrow, and a word in quotes."
+  hint="The name stays bare. The word doesn’t."
+  options={[
+    { text: "coat <- cream", note: "Without quotes, R looks for something stored as cream." },
+    { text: "coat <- \"cream\"" },
+    { text: "\"cream\" + coat", note: "That tries to add text. Storing needs an arrow." },
+  ]}
+/>
+
+</Move>
+
+<Move title="Break it on purpose">
+
+<RTasks ids="break-quote" />
+
+</Move>
+
+<Move title="Now mend these">
+
+<RTasks ids="mend-quote mend-bracket" />
+
+</Move>
+
+<Move title="R says this. Where do you look first?">
+
+```r
+Error: object 'Pretzel' not found
+```
+
+<Pick
+  answer={0}
+  yes="Yes. Check quotes, spelling and capitals, in that order."
+  hint="R names the exact thing it couldn’t find."
+  options={[
+    { text: "At the word Pretzel in my line" },
+    { text: "At the very start of my line", note: "The error names the part to look at. It can be anywhere in the line." },
+    { text: "Nowhere. I should start again from scratch", note: "Most errors need one small change. The rest of your line is probably fine." },
+  ]}
+>
+
+Three questions solve most of these. Is it a word that needs quotes? Is it
+spelled like the name on the shelf, capitals and all? Has it been stored yet?
+
+</Pick>
+
+</Move>
+
+<Move title="Three more to mend">
+
+<RTasks ids="mend-capital mend-arrow mend-word" />
+
+</Move>
+
+<Move title="Take home">
+
+<RecapCard bullets={[
+  "An error is a message, and it names the place to look.",
+  "Quotes and brackets come in pairs.",
+  "`Biscuit` and `biscuit` are different names to R.",
+]} />
+
+<Pip say="You broke it on purpose and mended it. That’s most of coding, honestly." />
+
+</Move>
+
+<Checkpoint id="break-and-mend" />
+
+</Dig>

@@ -1,0 +1,65 @@
+<Dig>
+
+<Move title="Warm-up: store a word">
+
+<RTasks ids="recall-pup" />
+
+</Move>
+
+<Move title="Watch it work">
+
+<RWatch id="watch-vector" />
+
+</Move>
+
+<Move title="Your turn: put values in a row">
+
+<RTasks ids="c-tiles c-ages c-gap c-text c-type" />
+
+</Move>
+
+<Move title="What will R answer?" ask="weights holds five numbers, in grams. You run this:">
+
+```r
+weights / 1000
+```
+
+<Pick
+  answer={1}
+  yes="Yes. R does it to every value in the row."
+  hint="There’s one division, but how many values are in weights?"
+  options={[
+    { text: "One number: the whole litter in kilograms", note: "That would need adding up first. Nothing here adds." },
+    { text: "Five numbers: each pup in kilograms" },
+    { text: "An error, because you can’t divide a row", note: "R is happy to. It’s one of the things R does best." },
+  ]}
+>
+
+Do something to a <Term term="vector" /> and R does it to every value in it. With five pups
+that’s handy. With twenty thousand genes, it’s the reason biologists use R.
+
+</Pick>
+
+</Move>
+
+<Move title="Your turn: the whole litter at once">
+
+<RTasks ids="all-gain all-kilos all-store" />
+
+</Move>
+
+<Move title="Take home">
+
+<RecapCard bullets={[
+  "`c(310, 285, 342)` combines values into one row, a vector.",
+  "Commas go between values, and every word needs its own quotes.",
+  "Maths on a vector happens to every value.",
+]} />
+
+<Notebook />
+
+</Move>
+
+<Checkpoint id="a-whole-litter" />
+
+</Dig>

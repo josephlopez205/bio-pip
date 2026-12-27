@@ -1,42 +1,73 @@
-p-distance only counts sites that still look different *today*. But a site
-can mutate twice — say A→G→A — and look completely unchanged, even though
-two real substitutions happened there. The more time passes, the more this
-"hidden change" piles up, and p-distance increasingly underestimates the
-true evolutionary distance.
+<Dig>
 
-<Pip say="The farther apart two sequences really are, the more p-distance lies to you. Jukes-Cantor tries to correct for that." />
+<Move title="One letter goes A → G → A. How much change can you see?">
 
-The **Jukes-Cantor correction** assumes all four bases are equally likely to
-mutate into one another, and uses that to back out an estimate of the true
-distance from the observed p:
+<Pick
+  answer={0}
+  yes="Right. Two mutations happened, and neither one shows."
+  hint="You only ever see the first letter and the last one."
+  options={[
+    { text: "None" },
+    { text: "One difference", note: "Compare the start with the end: A, then A. They match." },
+    { text: "Two differences", note: "Two mutations did happen, but you can only see today’s letter. It’s back to A." },
+  ]}
+>
 
-<DigDeeper title="The formula">
+p-distance only counts letters that look different *today*. The more time
+passes, the more of this hidden change piles up, and the further p-distance
+falls behind the real amount.
 
-$$ d_{JC} = -\frac{3}{4}\ln\left(1 - \frac{4}{3}p\right) $$
+</Pick>
 
-As $p$ approaches $0.75$ (what you'd expect from totally random, unrelated
-sequences), the correction blows up — past that point there's no more
-signal left to correct.
+</Move>
 
-</DigDeeper>
-
-Drag the slider below to see how the gap between observed and corrected
-distance grows as sequences get more different:
+<Move title="Watch the gap grow" ask="The Jukes–Cantor correction estimates the real distance from the one you can count. Drag the slider to compare them.">
 
 <JCCurvePlot />
 
-<Predict prompt="For two very similar sequences (p around 0.02), how different do you expect p and the JC-corrected distance to be?">
+<DigDeeper title="The formula">
 
-Barely at all — with so little observed change, the chance of a hidden
-double-mutation is tiny, so $d_{JC} \approx p$. The correction only starts
-to matter once sequences have diverged substantially.
+Jukes–Cantor assumes every base is equally likely to mutate into any other:
 
-</Predict>
+$$ d_{JC} = -\frac{3}{4}\ln\left(1 - \frac{4}{3}p\right) $$
+
+Unrelated random sequences differ at about $p = 0.75$. As $p$ gets close to
+that, the estimate shoots up: there’s no signal left to correct.
+
+</DigDeeper>
+
+</Move>
+
+<Move title="Two sequences differ at 2% of their letters. How big is the correction?">
+
+<Pick
+  answer={0}
+  yes="Yes! With so little change, hardly any of it is hidden."
+  hint="How likely is it that two mutations hit the same letter when there are so few of them?"
+  options={[
+    { text: "Barely anything" },
+    { text: "About double", note: "That needs a lot of hidden change. At 2%, two hits on one letter are rare." },
+    { text: "It can’t be worked out", note: "It only breaks down near 75%, where sequences look random." },
+  ]}
+>
+
+At $p = 0.02$ the corrected distance is 0.0203. The correction only starts to
+matter once sequences have drifted a long way apart.
+
+</Pick>
+
+</Move>
+
+<Move title="Take home">
+
+<RecapCard bullets={[
+  "Repeat mutations at one site make p-distance an undercount.",
+  "Jukes–Cantor corrects for that, assuming all changes are equally likely.",
+  "The further apart two sequences are, the more the correction matters.",
+]} />
+
+</Move>
 
 <Checkpoint id="jukes-cantor" />
 
-<RecapCard bullets={[
-  "Multiple hits at the same site make p-distance an undercount.",
-  "Jukes-Cantor corrects for this using a simple equal-rates model.",
-  "The correction matters more as sequences diverge further.",
-]} />
+</Dig>

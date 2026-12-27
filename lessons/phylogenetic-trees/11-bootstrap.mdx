@@ -1,34 +1,59 @@
-A single tree from a single alignment doesn't tell you how confident to
-be in any given branch. **Bootstrapping** resamples the alignment's
-columns with replacement, rebuilds the tree each time, and counts how
-often each <Term term="clade" /> reappears — that fraction is its <Term term="bootstrap support">support</Term>.
+<Dig>
 
-<Pip say="Press resample. A clade that shows up 95 times out of 100 is one you can trust; one that shows up 40 times is shaky." />
+<Move title="One tree doesn’t say how sure it is">
 
-<BootstrapRunner dataset={{
-  taxa: ["Human", "Chimp", "Gorilla", "Orangutan", "Gibbon"],
-  sequences: {
-    Human: "ATGCGATCCGTAAGCTTACGGATCCGTAAG",
-    Chimp: "ATGCGATCCGTAAGCTTACGGATCCGTAAC",
-    Gorilla: "ATGCGATCCGTAAGCTTACGGATCCCTAAC",
-    Orangutan: "ATGCGATCCGTAAGATTACGGATACCTAAC",
-    Gibbon: "ATGCTATCCGTAAGATTACAGATACCTAGC",
-  },
-}} method="upgma" reps={100} />
+You have 30 columns of DNA and one tree. Would a slightly different sample give
+the same one? **Bootstrapping** finds out:
 
-<Predict prompt="Our dataset here is only 30 base pairs. Do you expect support values to be reliably high or fairly noisy?">
+1. Draw 30 columns at random, putting each one back, so some repeat and some are missing.
+2. Build a new tree from them.
+3. Do it 100 times, and count how often each <Term term="clade" /> comes back.
 
-Fairly noisy — bootstrap support is only as good as the signal in the
-alignment, and 30bp gives resampling very little to work with. Real
-phylogenetic studies typically use alignments hundreds to thousands of
-sites long for this reason.
+That count is its <Term term="bootstrap support">support</Term>.
 
-</Predict>
+</Move>
+
+<Move
+  title="Which groups keep coming back?"
+  ask="Each number is how often the group above it turned up again."
+  task="Press Resample first and see which groups hold up."
+  hint="Press Resample. A group at 95% is one to trust. One at 40% is shaky."
+>
+
+<BootstrapRunner dataset="primates-mtdna" method="upgma" reps={100} />
+
+</Move>
+
+<Move title="Our DNA is only 30 letters long. What does that do to support?">
+
+<Pick
+  answer={1}
+  yes="Yes. Few letters, little signal."
+  hint="If only one column supports a group, what happens in the runs that don’t draw it?"
+  options={[
+    { text: "It makes it reliably high", note: "Short sequences have few differences, so one missing column can change the tree." },
+    { text: "It makes it noisy" },
+    { text: "Nothing, since we resample 100 times", note: "More resampling can’t add information that the DNA doesn’t have." },
+  ]}
+>
+
+Support is only as good as the signal in the alignment. Real studies use
+hundreds to thousands of sites for this reason.
+
+</Pick>
+
+</Move>
+
+<Move title="Take home">
+
+<RecapCard bullets={[
+  "Support is how often a group comes back when you resample the columns.",
+  "It’s a rough sign of confidence, not the probability that the group is real.",
+  "Short alignments give noisy support.",
+]} />
+
+</Move>
 
 <Checkpoint id="bootstrap" />
 
-<RecapCard bullets={[
-  "Bootstrap support = how often a clade reappears under column resampling.",
-  "It's a rough confidence signal, not a true statistical probability.",
-  "Short alignments produce noisier, less trustworthy support values.",
-]} />
+</Dig>

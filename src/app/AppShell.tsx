@@ -1,29 +1,39 @@
-import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, Outlet, useLocation, useParams } from "react-router-dom";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Link, NavLink, Outlet, useLocation, useMatch } from "react-router-dom";
+import { burrowPath } from "@/engine/lesson";
+import { useProgressStore } from "@/engine/progressStore";
 import { useSettingsStore } from "@/engine/settingsStore";
 import { usePipStore } from "@/engine/pipStore";
 import { SiteFooter } from "./SiteFooter";
 import { getLesson, lessons } from "./lessons";
 import { PipFigure } from "@/pip/PipFigure";
 import { PipDock } from "@/pip/PipDock";
-import { IconSettings } from "@/lib/icons";
+import { IconBook, IconBurrow, IconFlask, IconGarden, IconPaw, IconSettings } from "@/lib/icons";
 
-/** The frame every page sits in: top bar, settings, routed page, Pip at the bench corner. */
+const sandboxPath = `/lessons/${lessons[0].slug}/sandbox`;
+
+/** The burrow tab follows the lesson the student was last in. */
+const tabsFor = (slug: string): Array<{ to: string; name: string; icon: ReactNode }> => [
+  { to: "/", name: "Garden", icon: <IconGarden size={24} /> },
+  { to: burrowPath(slug), name: "Burrow", icon: <IconBurrow size={24} /> },
+  { to: "/finds", name: "Finds", icon: <IconPaw size={24} /> },
+  { to: sandboxPath, name: "Sandbox", icon: <IconFlask size={24} /> },
+  { to: "/glossary", name: "Glossary", icon: <IconBook size={24} /> },
+];
+
+/** The frame around every page. A section in progress gets the whole screen to itself. */
 export function AppShell() {
   const { pathname, hash } = useLocation();
-  const { slug } = useParams<{ slug: string }>();
-  const lesson = slug ? getLesson(slug) : undefined;
-  const bow = lesson?.bowColor;
+  const lastLesson = useProgressStore((s) => s.lastLesson);
+  const inSandbox = !!useMatch("/lessons/:slug/sandbox");
+  const inBurrow = !!useMatch("/lessons/:slug/burrow");
+  const inSection = !!useMatch("/lessons/:slug/:sectionId") && !inSandbox && !inBurrow;
+  const atHome = pathname === "/";
   const reduceMotion = useSettingsStore((s) => s.reduceMotion);
 
   useEffect(() => {
     document.documentElement.classList.toggle("reduce-motion", reduceMotion);
   }, [reduceMotion]);
-
-  useEffect(() => {
-    if (bow) document.documentElement.style.setProperty("--bow", bow);
-    else document.documentElement.style.removeProperty("--bow");
-  }, [bow]);
 
   // New page: scroll to the top (or to the part the link names) and clear the last bubble.
   useEffect(() => {
@@ -33,48 +43,45 @@ export function AppShell() {
     usePipStore.getState().dismiss();
   }, [pathname, hash]);
 
-  const isHome = pathname === "/";
-  const lessonPath = `/lessons/${lessons[0].slug}`;
-  const sandboxPath = `${lessonPath}/sandbox`;
-  // The sandbox lives under the lesson's address but has its own tab, so only one of the two lights up.
-  const inLesson = pathname.startsWith(lessonPath) && pathname !== sandboxPath;
+  const skip = (
+    <a href="#main" className="skip-link">
+      Skip to content
+    </a>
+  );
+
+  if (inSection)
+    return (
+      <>
+        {skip}
+        <Outlet />
+      </>
+    );
 
   return (
     <div className="shell">
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <header className="topbar">
+      {skip}
+      <header className={atHome ? "topbar topbar--home" : "topbar"}>
         <Link to="/" className="wordmark" aria-label="Pip's Bio Garden, home">
-          <PipFigure size={44} bow={bow ?? "var(--bow)"} />
-          <span className="wordmark-text">
-            Pip’s <span>Bio Garden</span>
-          </span>
+          <PipFigure size={46} />
+          <span>Pip’s Bio Garden</span>
         </Link>
-        <nav className="topnav" aria-label="Main">
-          <Link
-            to={lessonPath}
-            className={`topnav-link${inLesson ? " active" : ""}`}
-            aria-current={inLesson ? "page" : undefined}
-          >
-            Lesson
-          </Link>
-          <NavLink to={sandboxPath} className="topnav-link">
-            Sandbox
-          </NavLink>
-          <NavLink to="/glossary" className="topnav-link">
-            Glossary
-          </NavLink>
-          <SettingsMenu />
+        <nav className="tabs" aria-label="Main">
+          {tabsFor(getLesson(lastLesson ?? "")?.slug ?? lessons[0].slug).map((t) => (
+            <NavLink key={t.to} to={t.to} end>
+              {t.icon}
+              <span>{t.name}</span>
+            </NavLink>
+          ))}
         </nav>
+        <SettingsMenu />
       </header>
 
-      <main id="main" className={isHome ? "page page--home" : "page"}>
+      <main id="main" className={atHome || inBurrow ? "page page--wide" : "page"}>
         <Outlet />
       </main>
       <SiteFooter />
 
-      {!isHome && <PipDock bow={bow} />}
+      {pathname === sandboxPath && <PipDock />}
     </div>
   );
 }
@@ -104,13 +111,13 @@ function SettingsMenu() {
     <div className="settings" ref={ref}>
       <button
         type="button"
-        className="btn btn--quiet btn--icon"
+        className="icon-btn"
         aria-expanded={open}
         aria-controls="settings-panel"
         aria-label="Settings"
         onClick={() => setOpen((o) => !o)}
       >
-        <IconSettings />
+        <IconSettings size={26} />
       </button>
       {open && (
         <div id="settings-panel" className="settings-panel" role="group" aria-label="Settings">

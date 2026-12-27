@@ -1,31 +1,67 @@
-UPGMA assumes a <Term term="molecular clock" />: every lineage accumulates mutations at
-the same rate, so distance from any leaf to the root is equal everywhere
-(the tree is <Term term="ultrametric" />). When one lineage evolves much faster than
-the others, that assumption breaks — and UPGMA can merge the wrong pair.
+<Dig>
 
-Here is a true tree where **A** and **B** are sisters, **C** and **D** are
-sisters, and **E** is the outgroup. Only B will change speed.
+<Move title="B starts mutating much faster. What will UPGMA do?" ask="In the true tree, A and B are sisters, C and D are sisters, and E is the outgroup.">
 
-<Pip say="Before you touch the slider, make a guess. Then speed up B and see who UPGMA pairs up with A." />
+<Pick
+  answer={2}
+  yes="Yes. To UPGMA, far away means distantly related."
+  hint="If B piles up changes, what happens to its distance to everyone, even its own sister?"
+  options={[
+    { text: "Still join A and B, because they’re sisters", note: "UPGMA doesn’t know they’re sisters. It only sees distances, and B’s are all growing." },
+    { text: "Join B with E, the outgroup", note: "B gets far from everyone, E included. Nothing pulls those two together." },
+    { text: "Leave B for later and join A with C and D" },
+  ]}
+>
 
-<Predict prompt="If lineage B starts mutating much faster than the others, what do you think UPGMA will do with it?">
+UPGMA assumes a <Term term="molecular clock" />: every lineage collects
+mutations at the same speed, so every leaf is equally far from the root (the
+tree is <Term term="ultrametric" />). A fast lineage breaks that promise.
 
-B piles up changes, so *all* of its distances grow, even the one to its own
-sister A. UPGMA reads "far away" as "distantly related", so it joins A to
-C and D and leaves B for later. Push the rate high enough and B lands
-outside E, the true outgroup. Try it:
+</Pick>
 
-</Predict>
+</Move>
+
+<Move
+  title="Speed up B until UPGMA breaks"
+  ask="Both methods get the same distances. Watch where each one puts B."
+  task="Drag the slider until UPGMA splits A and B up."
+  hint="Keep dragging to the right. Something changes once B is more than twice as fast."
+>
 
 <RateVariationLab />
 
-Both methods get the same distances. **Neighbor-Joining** doesn't assume a
-clock, so it gives B a long branch and keeps it next to A.
+</Move>
+
+<Move title="Why does Neighbor-Joining get it right?">
+
+<Pick
+  answer={1}
+  yes="Right. No clock, no problem."
+  hint="Look at B’s branch in the Neighbor-Joining tree."
+  options={[
+    { text: "It uses better distances", note: "Both methods got exactly the same numbers." },
+    { text: "It lets each branch have its own length" },
+    { text: "It ignores the fast lineage", note: "B is still in the tree. Look at how long its branch is." },
+  ]}
+>
+
+Neighbor-Joining doesn’t assume a clock. It gives B a long branch and keeps it
+next to its sister, A.
+
+</Pick>
+
+</Move>
+
+<Move title="Take home">
+
+<RecapCard bullets={[
+  "UPGMA assumes one steady mutation rate in every lineage: a molecular clock.",
+  "A single fast lineage can make it merge the wrong pair.",
+  "Neighbor-Joining doesn’t need the clock. It’s up next.",
+]} />
+
+</Move>
 
 <Checkpoint id="when-upgma-lies" />
 
-<RecapCard bullets={[
-  "UPGMA assumes a constant mutation rate across all lineages (a molecular clock).",
-  "A single fast-evolving lineage can make UPGMA merge the wrong pair.",
-  "Neighbor-Joining doesn't make the clock assumption — up next.",
-]} />
+</Dig>

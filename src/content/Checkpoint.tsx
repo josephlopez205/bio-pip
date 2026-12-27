@@ -1,56 +1,101 @@
-import { useEffect } from "react";
-import { useLessonStore } from "@/engine/lessonStore";
-import { useProgressStore } from "@/engine/progressStore";
-import { engineEvents } from "@/engine/eventBus";
-import { IconCheck } from "@/lib/icons";
+import { createContext, useContext, type RefObject } from "react";
+import { Link } from "react-router-dom";
+import { neighbors } from "@/app/lessons";
+import { progressKey, useProgressStore } from "@/engine/progressStore";
+import { burrowPath } from "@/engine/lesson";
+import { MASTERY, masteryName, type Mastery } from "@/engine/rewards";
+import { useSettingsStore } from "@/engine/settingsStore";
+import { keepHyphens } from "@/lib/keepHyphens";
+import { PipFigure } from "@/pip/PipFigure";
+import { FindArt } from "@/widgets/FindArt";
+import { DayGoal } from "./DayGoal";
+import { FurtherReading } from "./FurtherReading";
+import { SectionContext } from "./runContext";
 
-interface CheckpointProps {
-  id: string;
-}
+export const RewardContext = createContext<{
+  earned: Mastery;
+  again: () => void;
+  heading: RefObject<HTMLHeadingElement>;
+} | null>(null);
 
-/**
- * The section's finish line. Completes itself when a widget reports the
- * section's task is done (`action:correct` with `final: true`), and always
- * offers a manual way to finish, so no one gets stuck on a widget.
- * Finishing runs the section's band into place on the lane.
- */
-export function Checkpoint({ id }: CheckpointProps) {
-  const lessonSlug = useLessonStore((s) => s.currentLessonSlug);
-  const completeCheckpoint = useProgressStore((s) => s.completeCheckpoint);
-  const isComplete = useProgressStore((s) => (lessonSlug ? s.isCheckpointComplete(lessonSlug, id) : false));
+const NEXT_LEVEL: Record<Mastery, string> = {
+  1: "Dig again with fewer hints to brush it clean.",
+  2: "Dig again with no hints to polish it.",
+  3: "No hints at all. It doesn’t get shinier than that.",
+};
 
-  useEffect(() => {
-    if (!lessonSlug) return;
-    return engineEvents.on((event) => {
-      if (event.type !== "action:correct") return;
-      if (event.checkpointId === id || (event.final && !event.checkpointId)) {
-        completeCheckpoint(lessonSlug, id, useLessonStore.getState().currentSectionId);
-      }
-    });
-  }, [id, lessonSlug, completeCheckpoint]);
+/** The end of a section: what Pip dug up, how clean it is, and the way on. */
+export function Checkpoint(_: { id: string }) {
+  const reward = useContext(RewardContext);
+  const here = useContext(SectionContext);
+  const best = useProgressStore((s) => (here ? s.mastery[progressKey(here.lesson.slug, here.section.id)] : undefined));
+  const mastery = useProgressStore((s) => s.mastery);
+  const pipEnabled = useSettingsStore((s) => s.pipEnabled);
+  if (!reward || !here) return null;
 
-  if (!lessonSlug) return null;
-
-  const finish = () => {
-    completeCheckpoint(lessonSlug, id, useLessonStore.getState().currentSectionId);
-    engineEvents.emit({ type: "section:complete", sectionId: id });
-  };
+  const { lesson, section } = here;
+  const { earned, again, heading } = reward;
+  const level = best ?? earned;
+  const { next } = neighbors(lesson, section.id);
+  const left = lesson.sections.filter((s) => !mastery[progressKey(lesson.slug, s.id)]).length;
 
   return (
-    <div className={`checkpoint${isComplete ? " is-done" : ""}`} role="status">
-      <span className={`band band--${isComplete ? "stained band--run" : "hollow"}`} aria-hidden="true" />
-      {isComplete ? (
-        <p>
-          <IconCheck size={18} /> Section done. Its band is stained on your lane.
-        </p>
-      ) : (
-        <>
-          <p>Happy with this section?</p>
-          <button type="button" className="btn btn--small" onClick={finish}>
-            Stain this band
+    <main id="main" className="reward">
+      <div className="reward-find">
+        <div className="reward-hole">
+          <span className="reward-rise">
+            <FindArt art={section.find.art} mastery={level} size={176} />
+          </span>
+        </div>
+        {pipEnabled && <PipFigure size={104} expression="celebrate" />}
+      </div>
+
+      <div className="reward-text">
+        <div>
+          <h1 ref={heading} tabIndex={-1}>
+            {section.find.name}
+          </h1>
+          <p>{section.find.line}</p>
+        </div>
+
+        <section aria-label="Mastery" className="mastery">
+          <ol>
+            {MASTERY.map((m) => (
+              <li key={m.level} className={m.level === level ? "is-now" : undefined} aria-current={m.level === level || undefined}>
+                <FindArt art={section.find.art} mastery={m.level} size={44} />
+                {m.name}
+              </li>
+            ))}
+          </ol>
+          <p>
+            {level > earned ? `This time: ${masteryName(earned).toLowerCase()}. You keep your best. ` : ""}
+            {NEXT_LEVEL[level]}
+          </p>
+        </section>
+
+        <DayGoal />
+        {left === 0 && !next && <p className="reward-all">{lesson.finale}</p>}
+
+        <div className="reward-actions">
+          <Link className="btn btn--main btn--go" to={next ? `/lessons/${lesson.slug}/${next.id}` : "/"}>
+            {next ? `Next: ${keepHyphens(next.short)}` : "Back to the garden"}
+          </Link>
+          <button type="button" className="btn" onClick={again}>
+            Dig again
           </button>
-        </>
-      )}
-    </div>
+          {lesson.coding && lesson.sandbox && (
+            <Link className="btn" to={`/lessons/${lesson.slug}/sandbox`}>
+              Practice yard
+            </Link>
+          )}
+          {next && (
+            <Link className="btn btn--quiet" to={burrowPath(lesson.slug)}>
+              See the burrow
+            </Link>
+          )}
+        </div>
+        <FurtherReading lesson={lesson} section={section} />
+      </div>
+    </main>
   );
 }

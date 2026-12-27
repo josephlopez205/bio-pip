@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { cladesOf, fastLineageMatrix, hasSplit, njFinalTree, upgmaFinalTree } from "@/algorithms";
 import { engineEvents } from "@/engine/eventBus";
 import { IconCheck, IconClose } from "@/lib/icons";
-import { Matrix } from "@/widgets/Matrix";
+import { PairTable } from "@/widgets/PairTable";
 import { TreeCanvas, type TreeLike } from "@/widgets/TreeCanvas";
 
 const fmt = (v: number) => String(Number(v.toFixed(1)));
@@ -38,7 +38,7 @@ export function RateVariationLab() {
   };
 
   return (
-    <section className="stage slab" aria-label="Rate variation lab">
+    <section className="stage" aria-label="Rate variation lab">
       <div className="stage-bar">
         <label className="slider slider--wide">
           <span>
@@ -60,23 +60,17 @@ export function RateVariationLab() {
       </div>
       <div className="stage-panels stage-panels--three">
         <div className="panel">
-          <h3>
-            <span className="tape">Same distances</span>
-          </h3>
-          <Matrix labels={matrix.taxa} values={matrix.values} formatCell={fmt} caption="Distances shared by both methods" />
+          <h3>Same distances</h3>
+          <PairTable groups={matrix.taxa.map((t) => [t])} values={matrix.values} format={fmt} />
         </div>
         <div className="panel">
-          <h3>
-            <span className="tape">UPGMA</span>
-          </h3>
-          <TreeCanvas root={upgma} scaled height={240} width={300} label="UPGMA tree" />
+          <h3>UPGMA</h3>
+          <TreeCanvas root={upgma} layout="down" height={260} width={300} label="UPGMA tree" />
           <Verdict ok={upgmaOk} />
         </div>
         <div className="panel">
-          <h3>
-            <span className="tape">Neighbor-Joining</span>
-          </h3>
-          <TreeCanvas root={nj} layout="radial" height={240} width={300} label="Neighbor-Joining tree" />
+          <h3>Neighbor-Joining</h3>
+          <TreeCanvas root={nj} layout="radial" height={260} width={300} label="Neighbor-Joining tree" />
           <Verdict ok={njOk} />
         </div>
       </div>

@@ -1,0 +1,79 @@
+<Dig>
+
+<Move title="Warm-up: what will R answer?" ask="Mochi weighs 342 g and Waffle 298 g.">
+
+```r
+342 - 298
+```
+
+<Pick
+  code
+  answer={0}
+  yes="Yes, Mochi is 44 g heavier."
+  hint="The sign in the middle is a minus."
+  options={[
+    { text: "44" },
+    { text: "640", note: "That’s what + would give. This line takes away." },
+    { text: "-44", note: "That’s 298 - 342. The order matters when you take away." },
+  ]}
+/>
+
+</Move>
+
+<Move title="Watch it work">
+
+<RWatch id="watch-name" />
+
+</Move>
+
+<Move title="Your turn: use names">
+
+<RTasks ids="name-pretzel name-look name-add" />
+
+</Move>
+
+<Move title="What’s in biscuit at the end?" ask="Two lines, run one after the other:">
+
+```r
+biscuit <- 310
+biscuit <- 325
+```
+
+<Pick
+  code
+  answer={1}
+  yes="Yes. The newest value wins."
+  hint="Picture one jar with one label. What happens when you fill it again?"
+  options={[
+    { text: "310", note: "That was there first, but the second line replaced it." },
+    { text: "325" },
+    { text: "635", note: "The arrow stores. It doesn’t add to what’s there." },
+  ]}
+>
+
+A name holds one thing at a time. Storing again replaces it, and R doesn’t warn you.
+Programmers call a name like this a <Term term="variable" />, because what it holds can vary.
+
+</Pick>
+
+</Move>
+
+<Move title="Your turn: store and change">
+
+<RTasks ids="name-mochi name-replace name-peanut name-grow" />
+
+</Move>
+
+<Move title="Take home">
+
+<RecapCard bullets={[
+  "`biscuit <- 310` stores 310 under the name biscuit.",
+  "Storing prints nothing. Say the name on its own to see what it holds.",
+  "Storing again replaces the old value.",
+]} />
+
+</Move>
+
+<Checkpoint id="give-it-a-name" />
+
+</Dig>

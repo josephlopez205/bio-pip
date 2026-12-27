@@ -6,18 +6,18 @@ interface DigDeeperProps {
   children: ReactNode;
 }
 
-/** Optional math: the full equation and a worked example, one click away (PLAN.md 3.4). */
+/** Optional math: the full equation and a worked example, one click away . */
 export function DigDeeper({ title, children }: DigDeeperProps) {
   return (
-    <details className="dig">
+    <details className="more">
       <summary>
-        <IconBone size={24} className="dig-bone" />
+        <IconBone size={24} />
         <span>
           Dig deeper: <strong>{title}</strong>
         </span>
-        <IconForward size={18} className="dig-chevron" />
+        <IconForward size={18} className="more-arrow" />
       </summary>
-      <div className="dig-body">{children}</div>
+      <div className="more-body">{children}</div>
     </details>
   );
 }

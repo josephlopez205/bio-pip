@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useSettingsStore } from "@/engine/settingsStore";
 
-const SHAPES = ["leaf", "bone", "band"] as const;
-const COLORS = ["var(--bow)", "var(--dye-blue)", "var(--dye-pink)", "var(--dye-orange)", "var(--dye-teal-bright)"];
+const SHAPES = ["leaf", "bone", "pebble"] as const;
+const COLORS = ["var(--bow)", "var(--grass)", "var(--clay)", "var(--topsoil)", "var(--rock)"];
 
 interface Piece {
   id: number;
@@ -18,7 +18,7 @@ function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** A short burst of tiny leaves, bones and stained bands from Pip's corner. Off under reduced motion. */
+/** A short burst of tiny leaves, bones and pebbles from Pip's corner. Off under reduced motion. */
 export function Confetti({ burst }: { burst: number }) {
   const reduce = useSettingsStore((s) => s.reduceMotion);
   const [pieces, setPieces] = useState<Piece[]>([]);

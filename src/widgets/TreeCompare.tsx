@@ -16,12 +16,10 @@ export function TreeCompare({ matrix }: TreeCompareProps) {
     [matrix]
   );
   return (
-    <section className="stage slab" aria-label="UPGMA and Neighbor-Joining compared">
+    <section className="stage" aria-label="UPGMA and Neighbor-Joining compared">
       <div className="stage-panels stage-panels--three">
         <div className="panel">
-          <h3>
-            <span className="tape">Same distances</span>
-          </h3>
+          <h3>Same distances</h3>
           <Matrix
             labels={matrix.taxa}
             values={matrix.values}
@@ -30,16 +28,12 @@ export function TreeCompare({ matrix }: TreeCompareProps) {
           />
         </div>
         <div className="panel">
-          <h3>
-            <span className="tape">UPGMA</span>
-          </h3>
+          <h3>UPGMA</h3>
           <TreeCanvas root={upgma} scaled height={240} width={360} label="UPGMA tree" />
           <p className="panel-note">All tips line up, because UPGMA assumes every lineage ticks at the same speed.</p>
         </div>
         <div className="panel">
-          <h3>
-            <span className="tape">Neighbor-Joining</span>
-          </h3>
+          <h3>Neighbor-Joining</h3>
           <TreeCanvas root={nj} layout="radial" height={240} width={360} label="Neighbor-Joining tree" />
           <p className="panel-note">Branches keep their own lengths, so a fast lineage just gets a long branch.</p>
         </div>

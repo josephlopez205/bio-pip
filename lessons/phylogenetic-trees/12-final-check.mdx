@@ -1,75 +1,99 @@
-<Pip say="One more check, then your tree gets planted in the Garden." expression="celebrate" />
+<Dig>
 
-<Quiz questions={[
-  {
-    id: "q1",
-    prompt: "What does p-distance measure?",
-    choices: [
-      "The fraction of aligned sites that differ between two sequences",
-      "The number of internal nodes in a tree",
-      "The total length of a tree's branches",
-    ],
-    correctIndex: 0,
-  },
-  {
-    id: "q2",
-    prompt: "Why does Jukes-Cantor correct the raw p-distance upward?",
-    choices: [
-      "To make trees look more symmetric",
-      "Because multiple mutations can hit the same site and cancel out visibly",
-      "Because gaps always undercount distance",
-    ],
-    correctIndex: 1,
-  },
-  {
-    id: "q3",
-    prompt: "UPGMA assumes which of the following?",
-    choices: [
-      "A constant mutation rate across all lineages (a molecular clock)",
-      "That all taxa are equally related",
-      "That gaps never occur",
-    ],
-    correctIndex: 0,
-  },
-  {
-    id: "q4",
-    prompt: "What does Neighbor-Joining's Q-value correct for, that plain distance doesn't?",
-    choices: [
-      "The alphabet size of the sequences",
-      "How far each candidate pair already is from everything else",
-      "The number of taxa in the dataset",
-    ],
-    correctIndex: 1,
-  },
-  {
-    id: "q5",
-    prompt: "A clade with 40% bootstrap support out of 100 resamples means:",
-    choices: [
-      "It is definitely wrong",
-      "It reappeared in 40 of the 100 resampled trees — fairly low confidence",
-      "40% of the sequence data was corrupted",
-    ],
-    correctIndex: 1,
-  },
+<Move title="What does p-distance measure?">
+
+<Pick
+  answer={0}
+  yes="Yes! Different sites, out of all the sites compared."
+  hint="Think back to tapping the letters in Human and Gorilla."
+  options={[
+    { text: "The fraction of aligned sites that differ between two sequences" },
+    { text: "The number of internal nodes in a tree", note: "p-distance comes before the tree. You need only two sequences." },
+    { text: "The total length of a tree’s branches", note: "That’s about a whole tree. p-distance compares just two sequences." },
+  ]}
+/>
+
+</Move>
+
+<Move title="Why does Jukes–Cantor push p-distance up?">
+
+<Pick
+  answer={1}
+  yes="Right. Hidden change needs adding back."
+  hint="Remember A → G → A?"
+  options={[
+    { text: "To make trees look more symmetric", note: "It corrects one distance at a time, and knows nothing about trees." },
+    { text: "Several mutations can hit the same site and hide each other" },
+    { text: "Gaps always undercount distance", note: "Gaps aren’t counted at all, in either measure." },
+  ]}
+/>
+
+</Move>
+
+<Move title="What does UPGMA assume?">
+
+<Pick
+  answer={0}
+  yes="Yes, and one fast lineage is enough to break it."
+  hint="What went wrong when B sped up?"
+  options={[
+    { text: "Every lineage mutates at the same constant rate (a molecular clock)" },
+    { text: "All taxa are equally related", note: "Then there would be no tree to build. It assumes equal rates, not equal relatedness." },
+    { text: "Gaps never occur", note: "Gaps are dealt with when you measure distance, before UPGMA starts." },
+  ]}
+/>
+
+</Move>
+
+<Move title="What does Neighbor-Joining’s Q take into account that plain distance doesn’t?">
+
+<Pick
+  answer={1}
+  yes="Exactly. Close to each other, far from the rest."
+  hint="Why did Orangutan and Gibbon join before Human and Chimp?"
+  options={[
+    { text: "How many kinds of letters the sequences use", note: "Q only sees distances, never the letters." },
+    { text: "How far each one is from everything else" },
+    { text: "How many letters were compared", note: "That’s already inside the distance itself." },
+  ]}
+/>
+
+</Move>
+
+<Move title="A clade has 40% bootstrap support. What does that mean?">
+
+<Pick
+  answer={1}
+  yes="Yes. Treat that group with caution."
+  hint="Support counts how many of the resampled trees contain the group."
+  options={[
+    { text: "It’s definitely wrong", note: "Low support means we can’t be sure. That’s not the same as wrong." },
+    { text: "It came back in 40 of 100 resampled trees, so confidence is low" },
+    { text: "40% of the sequence data was corrupted", note: "Nothing is wrong with the data. Resampling just reshuffles it." },
+  ]}
+/>
+
+</Move>
+
+<Move title="Take home">
+
+<RecapCard bullets={[
+  "p-distance and Jukes–Cantor turn sequences into numbers a tree can use.",
+  "UPGMA assumes a molecular clock. Neighbor-Joining doesn’t.",
+  "Bootstrap support tells you how much to trust each group.",
 ]} />
 
-<DigDeeper title="Worked example you can redo by hand">
+<DigDeeper title="An example to redo on paper">
 
-Matrix for A, B, C, D: AB=17, AC=21, AD=31, BC=30, BD=34, CD=28.
+Distances: AB = 17, AC = 21, AD = 31, BC = 30, BD = 34, CD = 28.
 
-UPGMA merges A+B first (height 8.5), then merges C into (A,B) at height
-12.75 — because $d_{(AB),C} = 25.5$ is smaller than $d_{C,D} = 28$ — and
-finally joins D at height 15.5. Try tracing it yourself before checking
-against `UpgmaPlayground` from section 7 with a matching matrix.
+UPGMA joins A and B first, at 8.5. C joins them at 12.75, because
+$d_{(AB),C} = 25.5$ is smaller than $d_{CD} = 28$. D joins last, at 15.5.
 
 </DigDeeper>
 
+</Move>
+
 <Checkpoint id="final-check" />
 
-<GardenReward lessonTitle="Growing Family Trees from DNA" />
-
-<RecapCard bullets={[
-  "p-distance and Jukes-Cantor turn sequences into numbers trees can use.",
-  "UPGMA assumes a molecular clock; Neighbor-Joining doesn't.",
-  "Bootstrap support tells you how much to trust a given branch.",
-]} />
+</Dig>
