@@ -28,7 +28,7 @@ The algorithms run for real on the page: every matrix, tree, and support value t
 ## Capabilities and Constraints
 
 - React + Vite + TypeScript, D3 for math/layout, MDX content, KaTeX math, Zustand state. Static hosting, no backend.
-- R runs in the browser through webR, loaded on demand from its CDN, only in R lessons and only after the student agrees.
+- R runs in the browser through webR, loaded on demand from its CDN, only in R lessons. It starts by itself when a section or the practice yard opens; the lesson page says how big the download is.
 - Datasets are small and simplified for teaching; they must be labeled as such.
 - Undecided: final site name, whether a classroom/projector mode is needed later, sound effects.
 

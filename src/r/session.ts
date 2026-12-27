@@ -1,4 +1,5 @@
 import type { WebR } from "webr";
+import { useEffect } from "react";
 import { create } from "zustand";
 import { evaluate } from "./evaluate";
 import type { RRequest, RResult } from "./types";
@@ -7,7 +8,6 @@ import type { RRequest, RResult } from "./types";
 const PATIENCE_MS = 10_000;
 /** Waking R means downloading it, so after this the page offers another way. */
 const WAKE_MS = 120_000;
-const CONSENT = "pip-bio-garden:r-ok";
 
 type Status = "asleep" | "waking" | "awake" | "failed";
 
@@ -17,15 +17,6 @@ const setStatus = (status: Status) => useRStatus.setState({ status });
 
 let waking: Promise<WebR> | null = null;
 let queue: Promise<unknown> = Promise.resolve();
-
-/** The student agreed to the download on an earlier visit, so don't ask again. */
-export function mayWakeR(): boolean {
-  try {
-    return localStorage.getItem(CONSENT) === "yes";
-  } catch {
-    return false;
-  }
-}
 
 function within<T>(ms: number, work: Promise<T>, message: string): Promise<T> {
   let timer: ReturnType<typeof setTimeout>;
@@ -39,11 +30,6 @@ function within<T>(ms: number, work: Promise<T>, message: string): Promise<T> {
 export function wakeR(): Promise<WebR> {
   if (waking) return waking;
   setStatus("waking");
-  try {
-    localStorage.setItem(CONSENT, "yes");
-  } catch {
-    // Private windows may refuse. It only means asking again next time.
-  }
   let webR: WebR | undefined;
   const start = async () => {
     // Loaded only here, so lessons without R never download it.
@@ -66,6 +52,13 @@ export function wakeR(): Promise<WebR> {
     }
   );
   return waking;
+}
+
+/** Pages with R on them start it as soon as they open, so it's ready by the first typed line. */
+export function useWakeR(needed: boolean) {
+  useEffect(() => {
+    if (needed) void wakeR().catch(() => {});
+  }, [needed]);
 }
 
 /** R didn't answer in time and had to be restarted. */

@@ -76,11 +76,8 @@ describe("scaffolding", () => {
     }
   });
 
-  it("asks for real R before the first gap", () => {
-    const first = readFileSync(path.join(dir, lesson.sections[0].file), "utf8");
-    const [before] = first.split("<WakeR />");
-    for (const [, ids] of before.matchAll(/<RTasks ids="([^"]+)"/g)) for (const id of ids.split(" ")) expect(byId.get(id)!.mode).toBe("tiles");
-    expect(first).toContain("<WakeR />");
+  it("starts with tiles, so R has time to load", () => {
+    for (const t of inOrder.filter((t) => t.section === lesson.sections[0].id && t.set === inOrder[0].set)) expect(byId.get(t.id)!.mode).toBe("tiles");
   });
 
   it("gives at least six goes in every section, and practises each idea in a later one", () => {

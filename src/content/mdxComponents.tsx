@@ -17,7 +17,6 @@ import {
   BootstrapRunner,
 } from "@/widgets";
 import { RTasks, RWatch } from "@/widgets/RTasks";
-import { WakeR } from "@/widgets/WakeR";
 import { Notebook } from "../../lessons/r-first-words/widgets/Notebook";
 import { UpgmaDig } from "../../lessons/phylogenetic-trees/widgets/UpgmaDig";
 import { NjDig } from "../../lessons/phylogenetic-trees/widgets/NjDig";
@@ -55,6 +54,5 @@ export const mdxComponents = {
   TreeGuessBoard,
   RTasks,
   RWatch,
-  WakeR,
   Notebook,
 };

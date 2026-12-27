@@ -64,8 +64,9 @@ idea goes through the same three steps, set by an exercise's `mode`: `tiles`, `g
 Checks look at the result in R, never at how the line was written.
 
 - Tile exercises use answers saved in `outcomes.json`, so they work before R is loaded.
-- Typing uses real R, which is about 15 MB and loads only when a student agrees. If it
-  can't load, every exercise falls back to tiles.
+- Typing uses real R. It starts by itself when a section or the practice yard of a lesson
+  with `coding: true` opens, and downloads about 15 MB the first time. If it can't load,
+  every lesson exercise falls back to tiles.
 - `tests/r-tasks.test.ts` fails if an exercise needs an idea that hasn't been taught,
   if a new idea skips a step from tiles to gap to typing, or if a section has fewer than
   six exercises.
