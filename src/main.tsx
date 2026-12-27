@@ -1,18 +1,17 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource/atkinson-hyperlegible/400.css";
-import "@fontsource/atkinson-hyperlegible/400-italic.css";
-import "@fontsource/atkinson-hyperlegible/700.css";
+import "@fontsource/lilita-one";
+import "@fontsource-variable/rubik";
 import "@fontsource-variable/jetbrains-mono";
-import "@fontsource/kalam/700.css";
 import "katex/dist/katex.min.css";
 import "./theme/global.css";
 import "./theme/shell.css";
-import "./theme/content.css";
+import "./theme/garden.css";
+import "./theme/burrow.css";
+import "./theme/run.css";
 import "./theme/widgets.css";
+import "./theme/code.css";
 import "./pip/pip.css";
-import "./theme/home.css";
 import { App } from "./app/App";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(

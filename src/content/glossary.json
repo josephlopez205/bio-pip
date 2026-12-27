@@ -4,5 +4,12 @@
   "OTU": "Operational Taxonomic Unit — the thing at the tip of a tree branch (a species, a sequence, a sample).",
   "ultrametric": "A tree where every leaf is the same distance from the root — the molecular-clock assumption, baked into UPGMA.",
   "molecular clock": "The assumption that mutations accumulate at a constant rate across all lineages over time.",
-  "bootstrap support": "How often a clade reappears when the same algorithm is re-run on resampled columns of the alignment — a rough confidence score, not a probability."
+  "bootstrap support": "How often a clade reappears when the same algorithm is re-run on resampled columns of the alignment — a rough confidence score, not a probability.",
+  "variable": "A name that holds a value in R, like biscuit in biscuit <- 310. Store again and the value changes.",
+  "vector": "Several values of the same kind in one row, under one name, always in the same order. Made with c( ) in R.",
+  "text (string)": "Letters inside quotes. R takes them as they are and doesn’t calculate with them.",
+  "function": "Something R can do for you, like mean. You give it values in round brackets and it gives back an answer.",
+  "argument": "Anything you put inside a function’s brackets, including options such as digits = 1.",
+  "index": "The place or label you put in square brackets to pick a value, as in weights[2].",
+  "logical": "A value that is either TRUE or FALSE. Comparing with >, < or == gives one for each value."
 }

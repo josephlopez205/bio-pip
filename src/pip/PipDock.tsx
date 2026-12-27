@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { usePipStore, type PipExpression } from "@/engine/pipStore";
 import { useSettingsStore } from "@/engine/settingsStore";
-import { useLessonStore } from "@/engine/lessonStore";
-import { useProgressStore } from "@/engine/progressStore";
 import { engineEvents } from "@/engine/eventBus";
 import { IconClose, IconPaw } from "@/lib/icons";
 import lines from "@/content/pip-lines/default.json";
@@ -15,16 +13,12 @@ const BUBBLE_MS = 9_000;
 
 const pick = (arr: string[]) => arr[Math.floor(Math.random() * arr.length)];
 
-interface PipDockProps {
-  bow?: string;
-}
-
 /**
- * Pip at the bench corner. Translates engine events into expressions and
- * short lines, nudges after 20 s of inactivity, curls up after 3 min, and
- * can be minimized to a paw. Clicking Pip asks for the section's hint.
+ * Pip in the corner of the sandbox. (In a section, Pip talks in the bottom bar
+ * instead.) Translates engine events into expressions and short lines, nudges
+ * after 20 s of inactivity, curls up after 3 min, and can be minimized to a paw.
  */
-export function PipDock({ bow }: PipDockProps) {
+export function PipDock() {
   const expression = usePipStore((s) => s.expression);
   const message = usePipStore((s) => s.message);
   const say = usePipStore((s) => s.say);
@@ -32,7 +26,6 @@ export function PipDock({ bow }: PipDockProps) {
   const dismiss = usePipStore((s) => s.dismiss);
   const pipEnabled = useSettingsStore((s) => s.pipEnabled);
   const setPipEnabled = useSettingsStore((s) => s.setPipEnabled);
-  const recordHintUsed = useProgressStore((s) => s.recordHintUsed);
   const [confettiKey, setConfettiKey] = useState(0);
   const expressionRef = useRef<PipExpression>(expression);
   expressionRef.current = expression;
@@ -50,8 +43,6 @@ export function PipDock({ bow }: PipDockProps) {
           }
         } else if (e.type === "action:wrong") {
           say(e.say ?? pick(lines.oops), "oops");
-        } else if (e.type === "section:complete") {
-          setConfettiKey((k) => k + 1);
         }
       }),
     [say]
@@ -97,9 +88,6 @@ export function PipDock({ bow }: PipDockProps) {
 
   const askForHint = () => {
     const { sectionLine } = usePipStore.getState();
-    const sectionId = useLessonStore.getState().currentSectionId;
-    if (sectionId) recordHintUsed(sectionId);
-    engineEvents.emit({ type: "hint:request" });
     say(sectionLine ?? lines.noHint, "talking");
   };
 
@@ -137,9 +125,9 @@ export function PipDock({ bow }: PipDockProps) {
         >
           <IconClose size={14} />
         </button>
-        <button type="button" className="pip-dock-dog" onClick={askForHint} aria-label="Ask Pip for a hint">
-          <PipFigure expression={expression} variant="peek" size={104} bow={bow} />
-          <span className="pip-dock-label">Sniff for a hint</span>
+        <button type="button" className="pip-dock-dog" onClick={askForHint} aria-label="Ask Pip for an idea">
+          <PipFigure expression={expression} variant="peek" size={104} />
+          <span className="pip-dock-label">Sniff for an idea</span>
         </button>
       </div>
     </div>

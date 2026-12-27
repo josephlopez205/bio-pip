@@ -9,13 +9,13 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lesson:check": "vitest run tests/lessons.test.ts"
+    "lesson:check": "vitest run tests/lessons.test.ts tests/r-tasks.test.ts",
+    "r:outcomes": "node scripts/write-outcomes.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "@fontsource/atkinson-hyperlegible": "^5.3.1",
-    "@fontsource/kalam": "^5.3.1",
+    "@fontsource-variable/rubik": "^6.0.0",
+    "@fontsource/lilita-one": "^6.0.0",
     "@mdx-js/react": "^3.1.1",
     "@mdx-js/rollup": "^3.1.1",
     "d3-hierarchy": "^3.1.2",
@@ -27,6 +27,7 @@
     "react-router-dom": "^6.26.2",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
+    "webr": "0.6.1",
     "zustand": "^4.5.5"
   },
   "devDependencies": {

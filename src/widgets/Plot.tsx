@@ -17,7 +17,7 @@ interface PlotProps {
   yLabel?: string;
   markedPoint?: Pt;
   /** Extra dashed comparison line, drawn quietly under the main curve. */
-  reference?: { points: Pt[]; label: string };
+  reference?: { points: Pt[]; label?: string };
   label?: string;
 }
 
@@ -90,7 +90,7 @@ export function Plot({
       {reference && (
         <>
           <path d={path.ref} className="plot-ref" />
-          {refEnd && (
+          {refEnd && reference.label && (
             <text className="plot-ref-label" x={x(refEnd.x) - 6} y={y(refEnd.y) + 34} textAnchor="end">
               {reference.label}
             </text>

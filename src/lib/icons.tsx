@@ -95,13 +95,6 @@ export const IconPaw = (p: IconProps) => (
     <ellipse cx="18.4" cy="10.6" rx="1.9" ry="2.4" transform="rotate(18 18.4 10.6)" />
   </Svg>
 );
-/** Pipette, for "load"/start actions. */
-export const IconPipette = (p: IconProps) => (
-  <Svg {...p}>
-    <path d="M14.5 4.5l5 5M17 7l-9.5 9.5L5 19l-1 1M7.5 16.5L5 14l9.5-9.5" />
-    <path d="M12 7l5 5" />
-  </Svg>
-);
 export const IconShuffle = (p: IconProps) => (
   <Svg {...p}>
     <path d="M4 7h3.5c4 0 5 10 9 10H20M4 17h3.5c1.6 0 2.7-1.6 3.6-3.5M14 9.4C14.8 8 15.6 7 16.5 7H20" />
@@ -125,9 +118,38 @@ export const IconGitHub = (p: IconProps) => (
     <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
   </Svg>
 );
-export const IconLane = (p: IconProps) => (
+export const IconBulb = (p: IconProps) => (
   <Svg {...p}>
-    <rect x="7" y="3" width="10" height="18" rx="3" />
-    <path d="M9.5 8h5M9.5 12h5" />
+    <path d="M9 17.5h6M10 20.5h4M8.6 14.5C6.4 13 5.5 11 5.5 9.2 5.5 5.8 8.4 3.5 12 3.5s6.5 2.3 6.5 5.7c0 1.8-.9 3.8-3.1 5.3z" />
+  </Svg>
+);
+export const IconMinus = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M5 12h14" />
+  </Svg>
+);
+export const IconPlus = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M5 12h14M12 5v14" />
+  </Svg>
+);
+export const IconGarden = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M12 20.5V11M12 13.5c-5 0-7.5-3-7.5-8 5 0 7.5 3 7.5 8zM12 11c0-4 2.5-6.5 7.5-6.5 0 4.5-2.5 6.5-7.5 6.5M7 20.5h10" />
+  </Svg>
+);
+export const IconBurrow = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M3 6h18M7 6v7h10V6M12 13v7" />
+  </Svg>
+);
+export const IconFlask = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M9 3.5h6M10 3.5V9l-5 8.7c-.7 1.3.1 2.8 1.6 2.8h10.8c1.5 0 2.3-1.5 1.6-2.8L14 9V3.5M7.5 14.5h9" />
+  </Svg>
+);
+export const IconBook = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M6.5 4H19v16H6.5A1.5 1.5 0 0 1 5 18.5v-13A1.5 1.5 0 0 1 6.5 4zM9 8.5h6M9 12h4" />
   </Svg>
 );

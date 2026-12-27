@@ -1,13 +1,17 @@
-Every tree has the same few parts:
+<Dig>
 
-- **Leaf (tip)**: a <Term term="taxon" /> we actually observed — a species or a sequence.
-- **Internal node**: a hypothesized common ancestor where a lineage split.
-- **Root**: the most recent common ancestor of everything in the tree.
-- **Branch (edge)**: a length, usually representing time or amount of change.
+<Move title="Four parts to every tree" ask="Up on the grass is today. The deeper you go, the further back in time.">
 
-<Pip say="A tree is a mobile, not a ladder. Spin any branch around its node and it still means the exact same thing." />
+- **Leaf**: a <Term term="taxon" /> we actually looked at, such as a species or a sequence.
+- **Internal node**: a joint where one lineage split in two. It stands for a common ancestor.
+- **Root**: the deepest joint, the most recent ancestor shared by everything in the tree.
+- **Branch**: a line between them. Its length usually means time or amount of change.
 
-<TreeCanvas rotatable scaled height={280} root={{
+</Move>
+
+<Move title="Give the joints a spin" ask="Tap a round joint and watch what moves, and what stays connected.">
+
+<TreeCanvas rotatable layout="down" root={{
   id: "root",
   members: ["Human", "Chimp", "Gorilla", "Orangutan", "Gibbon"],
   height: 1,
@@ -15,14 +19,14 @@ Every tree has the same few parts:
     {
       id: "great-apes",
       members: ["Human", "Chimp", "Gorilla", "Orangutan"],
-      height: 0.6,
+      height: 0.68,
       children: [
         {
-          id: "hominini",
+          id: "african-apes",
           members: ["Human", "Chimp", "Gorilla"],
-          height: 0.3,
+          height: 0.4,
           children: [
-            { id: "human-chimp", members: ["Human", "Chimp"], height: 0.1, children: [
+            { id: "human-chimp", members: ["Human", "Chimp"], height: 0.16, children: [
               { id: "Human", members: ["Human"], height: 0 },
               { id: "Chimp", members: ["Chimp"], height: 0 },
             ] },
@@ -36,18 +40,40 @@ Every tree has the same few parts:
   ],
 }} />
 
-<Predict prompt="If you swapped the left/right order of Human and Chimp under their shared node, would the tree mean something different?">
+<Pip say="A tree is a mobile, not a ladder. Spin any joint and it still says the same thing." />
 
-No — rotating children around a node never changes what the tree claims
-about ancestry. Only the **branching pattern** (which nodes connect to
-which) and the **branch lengths** carry information.
+</Move>
 
-</Predict>
+<Move title="Human and Chimp swap places. What changes?">
+
+<Pick
+  answer={0}
+  yes="Right! It’s the same tree, seen from another side."
+  hint="Think of a hanging mobile. If it turns in the wind, does anything get hung somewhere else?"
+  options={[
+    { text: "Nothing. It’s the same tree." },
+    { text: "Chimp is now closer to Gorilla.", note: "Chimp is drawn nearer Gorilla, but follow the tunnels: they still meet at the same joint." },
+    { text: "Human is now older than Chimp.", note: "Both are at the surface, so both live today. Left and right say nothing about age." },
+  ]}
+>
+
+Only two things carry information: the **branching pattern** (which joints
+connect to which) and the **branch lengths**. Left to right order doesn’t.
+
+</Pick>
+
+</Move>
+
+<Move title="Take home">
+
+<RecapCard bullets={[
+  "Leaves are what we observed. Internal nodes are ancestors we infer.",
+  "The root is the common ancestor of the whole tree.",
+  "Spinning a joint changes the picture, never the meaning.",
+]} />
+
+</Move>
 
 <Checkpoint id="reading-a-tree" />
 
-<RecapCard bullets={[
-  "Leaves are observed taxa; internal nodes are inferred ancestors.",
-  "The root is the common ancestor of the whole tree.",
-  "Rotating a node's children changes nothing about the tree's meaning.",
-]} />
+</Dig>

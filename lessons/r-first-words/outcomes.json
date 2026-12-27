@@ -1,0 +1,5889 @@
+{
+ "watch-sum": {
+  "before": [],
+  "lines": {
+   "310 + 285": {
+    "printed": "[1] 595",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "watch-name": {
+  "before": [],
+  "lines": {
+   "biscuit <- 310": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "watch-text": {
+  "before": [],
+  "lines": {
+   "coat <- \"brown\"": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "coat",
+      "kind": "text",
+      "values": [
+       "brown"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "watch-no-quotes": {
+  "before": [],
+  "lines": {
+   "coat <- brown": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'brown' not found",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "watch-vector": {
+  "before": [],
+  "lines": {
+   "weights <- c(310, 285, 342, 298, 265)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "watch-mean": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "mean(weights)": {
+    "printed": "[1] 300",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "watch-round": {
+  "before": [
+   {
+    "name": "average",
+    "kind": "number",
+    "values": [
+     "312.3333"
+    ]
+   }
+  ],
+  "lines": {
+   "round(average, digits = 1)": {
+    "printed": "[1] 312.3",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "average",
+      "kind": "number",
+      "values": [
+       "312.3333"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "watch-second": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "weights[2]": {
+    "printed": "[1] 285",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "watch-label": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342"
+    ],
+    "labels": [
+     "Biscuit",
+     "Pretzel",
+     "Mochi"
+    ]
+   }
+  ],
+  "lines": {
+   "weights[\"Mochi\"]": {
+    "printed": "Mochi \n  342 ",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "watch-over": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "weights > 300": {
+    "printed": "[1]  TRUE FALSE  TRUE FALSE FALSE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "watch-equal": {
+  "before": [
+   {
+    "name": "coats",
+    "kind": "text",
+    "values": [
+     "brown",
+     "brown",
+     "white",
+     "cream",
+     "white"
+    ]
+   }
+  ],
+  "lines": {
+   "coats == \"brown\"": {
+    "printed": "[1]  TRUE  TRUE FALSE FALSE FALSE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "coats",
+      "kind": "text",
+      "values": [
+       "brown",
+       "brown",
+       "white",
+       "cream",
+       "white"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "watch-filter": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "weights[weights > 300]": {
+    "printed": "[1] 310 342",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "watch-plot": {
+  "before": [
+   {
+    "name": "genes",
+    "kind": "number",
+    "values": [
+     "12",
+     "30",
+     "18",
+     "25",
+     "9"
+    ],
+    "labels": [
+     "Biscuit",
+     "Pretzel",
+     "Mochi",
+     "Waffle",
+     "Peanut"
+    ]
+   }
+  ],
+  "lines": {
+   "barplot(genes)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "genes",
+      "kind": "number",
+      "values": [
+       "12",
+       "30",
+       "18",
+       "25",
+       "9"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false,
+    "plot": {
+     "values": [
+      12,
+      30,
+      18,
+      25,
+      9
+     ],
+     "labels": [
+      "Biscuit",
+      "Pretzel",
+      "Mochi",
+      "Waffle",
+      "Peanut"
+     ],
+     "title": "",
+     "side": ""
+    }
+   }
+  }
+ },
+ "watch-title": {
+  "before": [
+   {
+    "name": "genes",
+    "kind": "number",
+    "values": [
+     "12",
+     "30",
+     "18",
+     "25",
+     "9"
+    ],
+    "labels": [
+     "Biscuit",
+     "Pretzel",
+     "Mochi",
+     "Waffle",
+     "Peanut"
+    ]
+   }
+  ],
+  "lines": {
+   "barplot(genes, main = \"Gene readings\")": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "genes",
+      "kind": "number",
+      "values": [
+       "12",
+       "30",
+       "18",
+       "25",
+       "9"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false,
+    "plot": {
+     "values": [
+      12,
+      30,
+      18,
+      25,
+      9
+     ],
+     "labels": [
+      "Biscuit",
+      "Pretzel",
+      "Mochi",
+      "Waffle",
+      "Peanut"
+     ],
+     "title": "Gene readings",
+     "side": ""
+    }
+   }
+  }
+ },
+ "sum-heavier": {
+  "before": [],
+  "lines": {
+   "342 - 310": {
+    "printed": "[1] 32",
+    "warnings": [],
+    "stored": [],
+    "passed": true
+   },
+   "342 + 310": {
+    "printed": "[1] 652",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   },
+   "310 - 342": {
+    "printed": "[1] -32",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   },
+   "310 + 342": {
+    "printed": "[1] 652",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "sum-food": {
+  "before": [],
+  "lines": {
+   "3 * 40": {
+    "printed": "[1] 120",
+    "warnings": [],
+    "stored": [],
+    "passed": true
+   },
+   "40 * 3": {
+    "printed": "[1] 120",
+    "warnings": [],
+    "stored": [],
+    "passed": true
+   },
+   "3 + 40": {
+    "printed": "[1] 43",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   },
+   "40 + 3": {
+    "printed": "[1] 43",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "sum-share": {
+  "before": [],
+  "lines": {
+   "1500 / 5": {
+    "printed": "[1] 300",
+    "warnings": [],
+    "stored": [],
+    "passed": true
+   },
+   "5 / 1500": {
+    "printed": "[1] 0.003333333",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   },
+   "1500 * 5": {
+    "printed": "[1] 7500",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   },
+   "5 * 1500": {
+    "printed": "[1] 7500",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "sum-gain": {
+  "before": [],
+  "lines": {
+   "298 + 20": {
+    "printed": "[1] 318",
+    "warnings": [],
+    "stored": [],
+    "passed": true
+   },
+   "298 - 20": {
+    "printed": "[1] 278",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   },
+   "298 * 20": {
+    "printed": "[1] 5960",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "sum-left": {
+  "before": [],
+  "lines": {
+   "500 - 190": {
+    "printed": "[1] 310",
+    "warnings": [],
+    "stored": [],
+    "passed": true
+   },
+   "500 + 190": {
+    "printed": "[1] 690",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   },
+   "500 / 190": {
+    "printed": "[1] 2.631579",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "sum-pair": {
+  "before": [],
+  "lines": {
+   "342 + 298": {
+    "printed": "[1] 640",
+    "warnings": [],
+    "stored": [],
+    "passed": true
+   },
+   "342 - 298": {
+    "printed": "[1] 44",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   },
+   "342 * 298": {
+    "printed": "[1] 101916",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "sum-brackets": {
+  "before": [],
+  "lines": {
+   "(310 + 285) / 2": {
+    "printed": "[1] 297.5",
+    "warnings": [],
+    "stored": [],
+    "passed": true
+   },
+   "310 + 285 / 2": {
+    "printed": "[1] 452.5",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   },
+   "(285 + 310) / 2": {
+    "printed": "[1] 297.5",
+    "warnings": [],
+    "stored": [],
+    "passed": true
+   },
+   "285 + 310 / 2": {
+    "printed": "[1] 440",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "name-pretzel": {
+  "before": [],
+  "lines": {
+   "285": {
+    "printed": "[1] 285",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   },
+   "pretzel <- 285": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "pretzel",
+      "kind": "number",
+      "values": [
+       "285"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "285 <- pretzel": {
+    "printed": "",
+    "warnings": [],
+    "error": "invalid (do_set) left-hand side to assignment",
+    "stored": [],
+    "passed": false
+   },
+   "pretzel + 285": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'pretzel' not found",
+    "stored": [],
+    "passed": false
+   },
+   "285 + pretzel": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'pretzel' not found",
+    "stored": [],
+    "passed": false
+   },
+   "pretzel": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'pretzel' not found",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "name-look": {
+  "before": [
+   {
+    "name": "biscuit",
+    "kind": "number",
+    "values": [
+     "310"
+    ]
+   },
+   {
+    "name": "pretzel",
+    "kind": "number",
+    "values": [
+     "285"
+    ]
+   }
+  ],
+  "lines": {
+   "pretzel": {
+    "printed": "[1] 285",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     },
+     {
+      "name": "pretzel",
+      "kind": "number",
+      "values": [
+       "285"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "biscuit": {
+    "printed": "[1] 310",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     },
+     {
+      "name": "pretzel",
+      "kind": "number",
+      "values": [
+       "285"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "pretzel <- biscuit": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     },
+     {
+      "name": "pretzel",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "biscuit <- pretzel": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "285"
+      ]
+     },
+     {
+      "name": "pretzel",
+      "kind": "number",
+      "values": [
+       "285"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "name-add": {
+  "before": [
+   {
+    "name": "biscuit",
+    "kind": "number",
+    "values": [
+     "310"
+    ]
+   },
+   {
+    "name": "pretzel",
+    "kind": "number",
+    "values": [
+     "285"
+    ]
+   }
+  ],
+  "lines": {
+   "biscuit + pretzel": {
+    "printed": "[1] 595",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     },
+     {
+      "name": "pretzel",
+      "kind": "number",
+      "values": [
+       "285"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "pretzel + biscuit": {
+    "printed": "[1] 595",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     },
+     {
+      "name": "pretzel",
+      "kind": "number",
+      "values": [
+       "285"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "biscuit <- pretzel": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "285"
+      ]
+     },
+     {
+      "name": "pretzel",
+      "kind": "number",
+      "values": [
+       "285"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "pretzel <- biscuit": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     },
+     {
+      "name": "pretzel",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "biscuit": {
+    "printed": "[1] 310",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     },
+     {
+      "name": "pretzel",
+      "kind": "number",
+      "values": [
+       "285"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "pretzel": {
+    "printed": "[1] 285",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     },
+     {
+      "name": "pretzel",
+      "kind": "number",
+      "values": [
+       "285"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "name-mochi": {
+  "before": [],
+  "lines": {
+   "mochi <- 342": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "mochi",
+      "kind": "number",
+      "values": [
+       "342"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "mochi + 342": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'mochi' not found",
+    "stored": [],
+    "passed": false
+   },
+   "mochi - 342": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'mochi' not found",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "name-replace": {
+  "before": [
+   {
+    "name": "biscuit",
+    "kind": "number",
+    "values": [
+     "310"
+    ]
+   }
+  ],
+  "lines": {
+   "biscuit <- 325": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "325"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "biscuit + 325": {
+    "printed": "[1] 635",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "biscuit <- 310": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "biscuit + 310": {
+    "printed": "[1] 620",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "name-peanut": {
+  "before": [],
+  "lines": {
+   "peanut <- 265": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "peanut",
+      "kind": "number",
+      "values": [
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "peanut + 265": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'peanut' not found",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "name-grow": {
+  "before": [
+   {
+    "name": "biscuit",
+    "kind": "number",
+    "values": [
+     "325"
+    ]
+   }
+  ],
+  "lines": {
+   "biscuit <- biscuit + 15": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "340"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "biscuit <- 15 + biscuit": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "340"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "biscuit <- 15": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "15"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "biscuit <- biscuit": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "325"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "biscuit <- biscuit - 15": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "recall-waffle": {
+  "before": [],
+  "lines": {
+   "waffle <- 298": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "waffle",
+      "kind": "number",
+      "values": [
+       "298"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "waffle - 298": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'waffle' not found",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "text-fix": {
+  "before": [],
+  "lines": {
+   "coat <- \"brown\"": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "coat",
+      "kind": "text",
+      "values": [
+       "brown"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "coat <- brown": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'brown' not found",
+    "stored": [],
+    "passed": false
+   },
+   "\"brown\" <- coat": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'coat' not found",
+    "stored": [],
+    "passed": false
+   },
+   "brown <- coat": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'coat' not found",
+    "stored": [],
+    "passed": false
+   },
+   "coat": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'coat' not found",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "text-pup": {
+  "before": [],
+  "lines": {
+   "pup <- \"Mochi\"": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "pup",
+      "kind": "text",
+      "values": [
+       "Mochi"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "pup <- Mochi": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'Mochi' not found",
+    "stored": [],
+    "passed": false
+   },
+   "\"Mochi\" <- pup": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'pup' not found",
+    "stored": [],
+    "passed": false
+   },
+   "Mochi <- pup": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'pup' not found",
+    "stored": [],
+    "passed": false
+   },
+   "Mochi <- \"Mochi\"": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "Mochi",
+      "kind": "text",
+      "values": [
+       "Mochi"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "pup": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'pup' not found",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "text-cream": {
+  "before": [],
+  "lines": {
+   "coat <- \"cream\"": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "coat",
+      "kind": "text",
+      "values": [
+       "cream"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "coat <- cream": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'cream' not found",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "text-maths": {
+  "before": [],
+  "lines": {
+   "310 + 285": {
+    "printed": "[1] 595",
+    "warnings": [],
+    "stored": [],
+    "passed": true
+   },
+   "\"310\" + 285": {
+    "printed": "",
+    "warnings": [],
+    "error": "non-numeric argument to binary operator",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "text-type": {
+  "before": [],
+  "lines": {
+   "pup <- \"Waffle\"": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "pup",
+      "kind": "text",
+      "values": [
+       "Waffle"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "pup <- Waffle": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'Waffle' not found",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "text-look": {
+  "before": [
+   {
+    "name": "coat",
+    "kind": "text",
+    "values": [
+     "white"
+    ]
+   }
+  ],
+  "lines": {
+   "coat": {
+    "printed": "[1] \"white\"",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "coat",
+      "kind": "text",
+      "values": [
+       "white"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "\"coat\"": {
+    "printed": "[1] \"coat\"",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "coat",
+      "kind": "text",
+      "values": [
+       "white"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "white": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'white' not found",
+    "stored": [
+     {
+      "name": "coat",
+      "kind": "text",
+      "values": [
+       "white"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "break-quote": {
+  "before": [],
+  "lines": {
+   "coat <- \"white": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:9: unexpected INCOMPLETE_STRING\n1: coat <- \"white\n            ^",
+    "stored": [],
+    "passed": false
+   },
+   "coat <- \"white\"": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "coat",
+      "kind": "text",
+      "values": [
+       "white"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "mend-quote": {
+  "before": [],
+  "lines": {
+   "pup <- \"Peanut\"": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "pup",
+      "kind": "text",
+      "values": [
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "pup <- \"Peanut": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:8: unexpected INCOMPLETE_STRING\n1: pup <- \"Peanut\n           ^",
+    "stored": [],
+    "passed": false
+   },
+   "pup <- Peanut": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'Peanut' not found",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "mend-bracket": {
+  "before": [],
+  "lines": {
+   "(310 + 285) / 2": {
+    "printed": "[1] 297.5",
+    "warnings": [],
+    "stored": [],
+    "passed": true
+   },
+   "(310 + 285 / 2": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:2:0: unexpected end of input\n1: (310 + 285 / 2\n   ^",
+    "stored": [],
+    "passed": false
+   },
+   "(310 + 285( / 2": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:13: unexpected '/'\n1: (310 + 285( /\n                ^",
+    "stored": [],
+    "passed": false
+   },
+   "(310 + 285+ / 2": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:13: unexpected '/'\n1: (310 + 285+ /\n                ^",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "mend-capital": {
+  "before": [
+   {
+    "name": "biscuit",
+    "kind": "number",
+    "values": [
+     "310"
+    ]
+   }
+  ],
+  "lines": {
+   "biscuit + 15": {
+    "printed": "[1] 325",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "Biscuit + 15": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'Biscuit' not found",
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "\"biscuit\" + 15": {
+    "printed": "",
+    "warnings": [],
+    "error": "non-numeric argument to binary operator",
+    "stored": [
+     {
+      "name": "biscuit",
+      "kind": "number",
+      "values": [
+       "310"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "mend-arrow": {
+  "before": [],
+  "lines": {
+   "pretzel <- 285": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "pretzel",
+      "kind": "number",
+      "values": [
+       "285"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "285 <- pretzel": {
+    "printed": "",
+    "warnings": [],
+    "error": "invalid (do_set) left-hand side to assignment",
+    "stored": [],
+    "passed": false
+   },
+   "pretzel + 285": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'pretzel' not found",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "mend-word": {
+  "before": [],
+  "lines": {
+   "coat <- \"cream\"": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "coat",
+      "kind": "text",
+      "values": [
+       "cream"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "coat <- cream": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'cream' not found",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "recall-pup": {
+  "before": [],
+  "lines": {
+   "pup <- \"Mochi\"": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "pup",
+      "kind": "text",
+      "values": [
+       "Mochi"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "pup <- Mochi": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'Mochi' not found",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "c-tiles": {
+  "before": [],
+  "lines": {
+   "c(310, 285)": {
+    "printed": "[1] 310 285",
+    "warnings": [],
+    "stored": [],
+    "passed": true
+   },
+   "c(285, 310)": {
+    "printed": "[1] 285 310",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   },
+   "c(310 285)": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:7: unexpected numeric constant\n1: c(310 285\n          ^",
+    "stored": [],
+    "passed": false
+   },
+   "310, 285": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:4: unexpected ','\n1: 310,\n       ^",
+    "stored": [],
+    "passed": false
+   },
+   "c(310 + 285)": {
+    "printed": "[1] 595",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   },
+   "c(285 + 310)": {
+    "printed": "[1] 595",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   },
+   "310 + 285": {
+    "printed": "[1] 595",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   },
+   "c(310, 285": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:2:0: unexpected end of input\n1: c(310, 285\n   ^",
+    "stored": [],
+    "passed": false
+   },
+   "285, 310": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:4: unexpected ','\n1: 285,\n       ^",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "c-ages": {
+  "before": [],
+  "lines": {
+   "ages <- c(12, 14)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "ages",
+      "kind": "number",
+      "values": [
+       "12",
+       "14"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "ages <- c(14, 12)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "ages",
+      "kind": "number",
+      "values": [
+       "14",
+       "12"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "ages <- c(12 + 14)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "ages",
+      "kind": "number",
+      "values": [
+       "26"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "c(12, 14)": {
+    "printed": "[1] 12 14",
+    "warnings": [],
+    "stored": [],
+    "passed": false
+   },
+   "ages <- c(12 14)": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:14: unexpected numeric constant\n1: ages <- c(12 14\n                 ^",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "c-gap": {
+  "before": [],
+  "lines": {
+   "food <- c(40, 35, 45)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "food <- (40, 35, 45)": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:12: unexpected ','\n1: food <- (40,\n               ^",
+    "stored": [],
+    "passed": false
+   },
+   "food <- \"40, 35, 45)": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:9: unexpected INCOMPLETE_STRING\n1: food <- \"40, 35, 45)\n            ^",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "c-text": {
+  "before": [],
+  "lines": {
+   "pups <- c(\"Biscuit\", \"Pretzel\", \"Mochi\")": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "pups",
+      "kind": "text",
+      "values": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "pups <- c(\"Biscuit\", \"Pretzel\", Mochi)": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'Mochi' not found",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "c-type": {
+  "before": [],
+  "lines": {
+   "weights <- c(310, 285, 342)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights <- (310, 285, 342)": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:16: unexpected ','\n1: weights <- (310,\n                   ^",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "all-gain": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "weights + 20": {
+    "printed": "[1] 330 305 362 318 285",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights * 20": {
+    "printed": "[1] 6200 5700 6840 5960 5300",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "20 + weights": {
+    "printed": "[1] 330 305 362 318 285",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights <- 20": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "20"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "20 * weights": {
+    "printed": "[1] 6200 5700 6840 5960 5300",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "weights": {
+    "printed": "[1] 310 285 342 298 265",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "all-kilos": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "weights / 1000": {
+    "printed": "[1] 0.310 0.285 0.342 0.298 0.265",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights / 100": {
+    "printed": "[1] 3.10 2.85 3.42 2.98 2.65",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "weights * 1000": {
+    "printed": "[1] 310000 285000 342000 298000 265000",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "weights * 100": {
+    "printed": "[1] 31000 28500 34200 29800 26500",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "all-store": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "later <- weights + 20": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "later",
+      "kind": "number",
+      "values": [
+       "330",
+       "305",
+       "362",
+       "318",
+       "285"
+      ]
+     },
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "later + weights + 20": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'later' not found",
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "later weights + 20": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:7: unexpected symbol\n1: later weights\n          ^",
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "<- weights + 20": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:1: unexpected assignment\n1: <-\n    ^",
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "weights <- weights + 20": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "330",
+       "305",
+       "362",
+       "318",
+       "285"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "weights + weights + 20": {
+    "printed": "[1] 640 590 704 616 550",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "recall-row": {
+  "before": [],
+  "lines": {
+   "ages <- c(12, 14, 9)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "ages",
+      "kind": "number",
+      "values": [
+       "12",
+       "14",
+       "9"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "ages <- (12, 14, 9)": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:12: unexpected ','\n1: ages <- (12,\n               ^",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "fn-max": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "max(weights)": {
+    "printed": "[1] 342",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "mean(weights)": {
+    "printed": "[1] 300",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "weights": {
+    "printed": "[1] 310 285 342 298 265",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "fn-length": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "length(weights)": {
+    "printed": "[1] 5",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "max(weights)": {
+    "printed": "[1] 342",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "c(weights)": {
+    "printed": "[1] 310 285 342 298 265",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "fn-mean": {
+  "before": [
+   {
+    "name": "food",
+    "kind": "number",
+    "values": [
+     "40",
+     "35",
+     "45",
+     "38",
+     "30"
+    ]
+   }
+  ],
+  "lines": {
+   "mean(food)": {
+    "printed": "[1] 37.6",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45",
+       "38",
+       "30"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "max(food)": {
+    "printed": "[1] 45",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45",
+       "38",
+       "30"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "length(food)": {
+    "printed": "[1] 5",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45",
+       "38",
+       "30"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "fn-whole": {
+  "before": [
+   {
+    "name": "average",
+    "kind": "number",
+    "values": [
+     "312.3333"
+    ]
+   }
+  ],
+  "lines": {
+   "round(average, digits = 0)": {
+    "printed": "[1] 312",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "average",
+      "kind": "number",
+      "values": [
+       "312.3333"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "round(average, digits = 1)": {
+    "printed": "[1] 312.3",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "average",
+      "kind": "number",
+      "values": [
+       "312.3333"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "round(average)": {
+    "printed": "[1] 312",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "average",
+      "kind": "number",
+      "values": [
+       "312.3333"
+      ]
+     }
+    ],
+    "passed": true
+   }
+  }
+ },
+ "fn-digits": {
+  "before": [
+   {
+    "name": "average",
+    "kind": "number",
+    "values": [
+     "312.3333"
+    ]
+   }
+  ],
+  "lines": {
+   "round(average, digits = 2)": {
+    "printed": "[1] 312.33",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "average",
+      "kind": "number",
+      "values": [
+       "312.3333"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "round(average, digits = 1)": {
+    "printed": "[1] 312.3",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "average",
+      "kind": "number",
+      "values": [
+       "312.3333"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "fn-round": {
+  "before": [
+   {
+    "name": "kilos",
+    "kind": "number",
+    "values": [
+     "1.4826"
+    ]
+   }
+  ],
+  "lines": {
+   "round(kilos, digits = 1)": {
+    "printed": "[1] 1.5",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "kilos",
+      "kind": "number",
+      "values": [
+       "1.4826"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "round(kilos, digits = 2)": {
+    "printed": "[1] 1.48",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "kilos",
+      "kind": "number",
+      "values": [
+       "1.4826"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "nb-store": {
+  "before": [],
+  "lines": {
+   "weights <- c(310, 285, 342, 298, 265)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights <- (310, 285, 342, 298, 265)": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:16: unexpected ','\n1: weights <- (310,\n                   ^",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "nb-min": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "min(weights)": {
+    "printed": "[1] 265",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "max(weights)": {
+    "printed": "[1] 342",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "mean(weights)": {
+    "printed": "[1] 300",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "nb-range": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "max(weights) - min(weights)": {
+    "printed": "[1] 77",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "max(weights) + min(weights)": {
+    "printed": "[1] 607",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "nb-average": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "average <- mean(weights)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "average",
+      "kind": "number",
+      "values": [
+       "300"
+      ]
+     },
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "average <- max(weights)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "average",
+      "kind": "number",
+      "values": [
+       "342"
+      ]
+     },
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "nb-kilos": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "kilos <- weights / 1000": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "kilos",
+      "kind": "number",
+      "values": [
+       "0.31",
+       "0.285",
+       "0.342",
+       "0.298",
+       "0.265"
+      ]
+     },
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "kilos <- weights * 1000": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "kilos",
+      "kind": "number",
+      "values": [
+       "310000",
+       "285000",
+       "342000",
+       "298000",
+       "265000"
+      ]
+     },
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "nb-comma": {
+  "before": [],
+  "lines": {
+   "ages <- c(12, 14, 9)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "ages",
+      "kind": "number",
+      "values": [
+       "12",
+       "14",
+       "9"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "ages <- c(12 14, 9)": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:14: unexpected numeric constant\n1: ages <- c(12 14\n                 ^",
+    "stored": [],
+    "passed": false
+   },
+   "ages <- c(12+ 14, 9)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "ages",
+      "kind": "number",
+      "values": [
+       "26",
+       "9"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "nb-names": {
+  "before": [],
+  "lines": {
+   "pups <- c(\"Mochi\", \"Waffle\")": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "pups",
+      "kind": "text",
+      "values": [
+       "Mochi",
+       "Waffle"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "pups <- c(\"Mochi\", Waffle)": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'Waffle' not found",
+    "stored": [],
+    "passed": false
+   }
+  }
+ },
+ "recall-length": {
+  "before": [
+   {
+    "name": "food",
+    "kind": "number",
+    "values": [
+     "40",
+     "35",
+     "45",
+     "38",
+     "30"
+    ]
+   }
+  ],
+  "lines": {
+   "length(food)": {
+    "printed": "[1] 5",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45",
+       "38",
+       "30"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "mean(food)": {
+    "printed": "[1] 37.6",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45",
+       "38",
+       "30"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "max(food)": {
+    "printed": "[1] 45",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45",
+       "38",
+       "30"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "pick-first": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "weights[1]": {
+    "printed": "[1] 310",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights[0]": {
+    "printed": "numeric(0)",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "weights": {
+    "printed": "[1] 310 285 342 298 265",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "pick-third": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "weights[3]": {
+    "printed": "[1] 342",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights[342]": {
+    "printed": "[1] NA",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "pick-last": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "weights[5]": {
+    "printed": "[1] 265",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights[265]": {
+    "printed": "[1] NA",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "label-tiles": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ],
+    "labels": [
+     "Biscuit",
+     "Pretzel",
+     "Mochi",
+     "Waffle",
+     "Peanut"
+    ]
+   }
+  ],
+  "lines": {
+   "weights[\"Peanut\"]": {
+    "printed": "Peanut \n   265 ",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights[Peanut]": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'Peanut' not found",
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "weights": {
+    "printed": "Biscuit Pretzel   Mochi  Waffle  Peanut \n    310     285     342     298     265 ",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "label-gap": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ],
+    "labels": [
+     "Biscuit",
+     "Pretzel",
+     "Mochi",
+     "Waffle",
+     "Peanut"
+    ]
+   }
+  ],
+  "lines": {
+   "weights[\"Waffle\"]": {
+    "printed": "Waffle \n   298 ",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights[Waffle]": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'Waffle' not found",
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "label-type": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ],
+    "labels": [
+     "Biscuit",
+     "Pretzel",
+     "Mochi",
+     "Waffle",
+     "Peanut"
+    ]
+   }
+  ],
+  "lines": {
+   "weights[\"Pretzel\"]": {
+    "printed": "Pretzel \n    285 ",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights[Pretzel]": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'Pretzel' not found",
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "label-make": {
+  "before": [],
+  "lines": {
+   "food <- c(Biscuit = 40, Pretzel = 35)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "food <- c(Biscuit = 40, Pretzel = 40)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "40"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "recall-pick": {
+  "before": [
+   {
+    "name": "food",
+    "kind": "number",
+    "values": [
+     "40",
+     "35",
+     "45",
+     "38",
+     "30"
+    ]
+   }
+  ],
+  "lines": {
+   "food[2]": {
+    "printed": "[1] 35",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45",
+       "38",
+       "30"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "food[35]": {
+    "printed": "[1] NA",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45",
+       "38",
+       "30"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "cmp-under": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "weights < 290": {
+    "printed": "[1] FALSE  TRUE FALSE FALSE  TRUE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights > 290": {
+    "printed": "[1]  TRUE FALSE  TRUE  TRUE FALSE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "290 < weights": {
+    "printed": "[1]  TRUE FALSE  TRUE  TRUE FALSE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "290 > weights": {
+    "printed": "[1] FALSE  TRUE FALSE FALSE  TRUE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights <- 290": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "290"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "weights": {
+    "printed": "[1] 310 285 342 298 265",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "cmp-over": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "weights > 295": {
+    "printed": "[1]  TRUE FALSE  TRUE  TRUE FALSE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights < 295": {
+    "printed": "[1] FALSE  TRUE FALSE FALSE  TRUE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "weights <- 295": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "295"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "cmp-type": {
+  "before": [
+   {
+    "name": "food",
+    "kind": "number",
+    "values": [
+     "40",
+     "35",
+     "45",
+     "38",
+     "30"
+    ]
+   }
+  ],
+  "lines": {
+   "food < 38": {
+    "printed": "[1] FALSE  TRUE FALSE FALSE  TRUE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45",
+       "38",
+       "30"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "food > 38": {
+    "printed": "[1]  TRUE FALSE  TRUE FALSE FALSE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45",
+       "38",
+       "30"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "food <- 38": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "38"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "eq-white": {
+  "before": [
+   {
+    "name": "coats",
+    "kind": "text",
+    "values": [
+     "brown",
+     "brown",
+     "white",
+     "cream",
+     "white"
+    ]
+   }
+  ],
+  "lines": {
+   "coats == \"white\"": {
+    "printed": "[1] FALSE FALSE  TRUE FALSE  TRUE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "coats",
+      "kind": "text",
+      "values": [
+       "brown",
+       "brown",
+       "white",
+       "cream",
+       "white"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "coats == white": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'white' not found",
+    "stored": [
+     {
+      "name": "coats",
+      "kind": "text",
+      "values": [
+       "brown",
+       "brown",
+       "white",
+       "cream",
+       "white"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "coats = \"white\"": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "coats",
+      "kind": "text",
+      "values": [
+       "white"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "\"white\" == coats": {
+    "printed": "[1] FALSE FALSE  TRUE FALSE  TRUE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "coats",
+      "kind": "text",
+      "values": [
+       "brown",
+       "brown",
+       "white",
+       "cream",
+       "white"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "coats = white": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'white' not found",
+    "stored": [
+     {
+      "name": "coats",
+      "kind": "text",
+      "values": [
+       "brown",
+       "brown",
+       "white",
+       "cream",
+       "white"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "coats": {
+    "printed": "[1] \"brown\" \"brown\" \"white\" \"cream\" \"white\"",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "coats",
+      "kind": "text",
+      "values": [
+       "brown",
+       "brown",
+       "white",
+       "cream",
+       "white"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "eq-cream": {
+  "before": [
+   {
+    "name": "coats",
+    "kind": "text",
+    "values": [
+     "brown",
+     "brown",
+     "white",
+     "cream",
+     "white"
+    ]
+   }
+  ],
+  "lines": {
+   "coats == \"cream\"": {
+    "printed": "[1] FALSE FALSE FALSE  TRUE FALSE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "coats",
+      "kind": "text",
+      "values": [
+       "brown",
+       "brown",
+       "white",
+       "cream",
+       "white"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "coats = \"cream\"": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "coats",
+      "kind": "text",
+      "values": [
+       "cream"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "coats == cream": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'cream' not found",
+    "stored": [
+     {
+      "name": "coats",
+      "kind": "text",
+      "values": [
+       "brown",
+       "brown",
+       "white",
+       "cream",
+       "white"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "coats = cream": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'cream' not found",
+    "stored": [
+     {
+      "name": "coats",
+      "kind": "text",
+      "values": [
+       "brown",
+       "brown",
+       "white",
+       "cream",
+       "white"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "eq-type": {
+  "before": [
+   {
+    "name": "pups",
+    "kind": "text",
+    "values": [
+     "Biscuit",
+     "Pretzel",
+     "Mochi",
+     "Waffle",
+     "Peanut"
+    ]
+   }
+  ],
+  "lines": {
+   "pups == \"Mochi\"": {
+    "printed": "[1] FALSE FALSE  TRUE FALSE FALSE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "pups",
+      "kind": "text",
+      "values": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "pups = \"Mochi\"": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "pups",
+      "kind": "text",
+      "values": [
+       "Mochi"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "pups == Mochi": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'Mochi' not found",
+    "stored": [
+     {
+      "name": "pups",
+      "kind": "text",
+      "values": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "pups = Mochi": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'Mochi' not found",
+    "stored": [
+     {
+      "name": "pups",
+      "kind": "text",
+      "values": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "recall-over": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "weights > 300": {
+    "printed": "[1]  TRUE FALSE  TRUE FALSE FALSE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights < 300": {
+    "printed": "[1] FALSE  TRUE FALSE  TRUE  TRUE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "weights <- 300": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "300"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "filt-light": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "weights[weights < 290]": {
+    "printed": "[1] 285 265",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights < 290": {
+    "printed": "[1] FALSE  TRUE FALSE FALSE  TRUE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "weights[weights > 290]": {
+    "printed": "[1] 310 342 298",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "weights > 290": {
+    "printed": "[1]  TRUE FALSE  TRUE  TRUE FALSE",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "weights": {
+    "printed": "[1] 310 285 342 298 265",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "filt-gap": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "weights[weights > 295]": {
+    "printed": "[1] 310 342 298",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights[weights < 295]": {
+    "printed": "[1] 285 265",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "weights[295]": {
+    "printed": "[1] NA",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "filt-names": {
+  "before": [
+   {
+    "name": "pups",
+    "kind": "text",
+    "values": [
+     "Biscuit",
+     "Pretzel",
+     "Mochi",
+     "Waffle",
+     "Peanut"
+    ]
+   },
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "pups[weights > 300]": {
+    "printed": "[1] \"Biscuit\" \"Mochi\"  ",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "pups",
+      "kind": "text",
+      "values": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     },
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "pups[weights < 300]": {
+    "printed": "[1] \"Pretzel\" \"Waffle\"  \"Peanut\" ",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "pups",
+      "kind": "text",
+      "values": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     },
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "pups[pups > 300]": {
+    "printed": "[1] \"Biscuit\" \"Pretzel\" \"Mochi\"   \"Waffle\"  \"Peanut\" ",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "pups",
+      "kind": "text",
+      "values": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     },
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "filt-type": {
+  "before": [
+   {
+    "name": "food",
+    "kind": "number",
+    "values": [
+     "40",
+     "35",
+     "45",
+     "38",
+     "30"
+    ]
+   }
+  ],
+  "lines": {
+   "food[food > 36]": {
+    "printed": "[1] 40 45 38",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45",
+       "38",
+       "30"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "food[food < 36]": {
+    "printed": "[1] 35 30",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45",
+       "38",
+       "30"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "filt-store": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ]
+   }
+  ],
+  "lines": {
+   "heavy <- weights[weights > 300]": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "heavy",
+      "kind": "number",
+      "values": [
+       "310",
+       "342"
+      ]
+     },
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "heavy <- weights[weights < 300]": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "heavy",
+      "kind": "number",
+      "values": [
+       "285",
+       "298",
+       "265"
+      ]
+     },
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "heavy <- weights": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "heavy",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     },
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "filt-white": {
+  "before": [
+   {
+    "name": "coats",
+    "kind": "text",
+    "values": [
+     "brown",
+     "brown",
+     "white",
+     "cream",
+     "white"
+    ]
+   },
+   {
+    "name": "pups",
+    "kind": "text",
+    "values": [
+     "Biscuit",
+     "Pretzel",
+     "Mochi",
+     "Waffle",
+     "Peanut"
+    ]
+   }
+  ],
+  "lines": {
+   "pups[coats == \"white\"]": {
+    "printed": "[1] \"Mochi\"  \"Peanut\"",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "coats",
+      "kind": "text",
+      "values": [
+       "brown",
+       "brown",
+       "white",
+       "cream",
+       "white"
+      ]
+     },
+     {
+      "name": "pups",
+      "kind": "text",
+      "values": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "pups[coats = \"white\"]": {
+    "printed": "[1] NA",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "coats",
+      "kind": "text",
+      "values": [
+       "brown",
+       "brown",
+       "white",
+       "cream",
+       "white"
+      ]
+     },
+     {
+      "name": "pups",
+      "kind": "text",
+      "values": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "pups[coats == white]": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'white' not found",
+    "stored": [
+     {
+      "name": "coats",
+      "kind": "text",
+      "values": [
+       "brown",
+       "brown",
+       "white",
+       "cream",
+       "white"
+      ]
+     },
+     {
+      "name": "pups",
+      "kind": "text",
+      "values": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "recall-filter": {
+  "before": [
+   {
+    "name": "genes",
+    "kind": "number",
+    "values": [
+     "12",
+     "30",
+     "18",
+     "25",
+     "9"
+    ],
+    "labels": [
+     "Biscuit",
+     "Pretzel",
+     "Mochi",
+     "Waffle",
+     "Peanut"
+    ]
+   }
+  ],
+  "lines": {
+   "genes[genes > 20]": {
+    "printed": "Pretzel  Waffle \n     30      25 ",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "genes",
+      "kind": "number",
+      "values": [
+       "12",
+       "30",
+       "18",
+       "25",
+       "9"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "genes[genes < 20]": {
+    "printed": "Biscuit   Mochi  Peanut \n     12      18       9 ",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "genes",
+      "kind": "number",
+      "values": [
+       "12",
+       "30",
+       "18",
+       "25",
+       "9"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "plot-tiles": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ],
+    "labels": [
+     "Biscuit",
+     "Pretzel",
+     "Mochi",
+     "Waffle",
+     "Peanut"
+    ]
+   }
+  ],
+  "lines": {
+   "barplot(weights)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": true,
+    "plot": {
+     "values": [
+      310,
+      285,
+      342,
+      298,
+      265
+     ],
+     "labels": [
+      "Biscuit",
+      "Pretzel",
+      "Mochi",
+      "Waffle",
+      "Peanut"
+     ],
+     "title": "",
+     "side": ""
+    }
+   },
+   "mean(weights)": {
+    "printed": "[1] 300",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "weights": {
+    "printed": "Biscuit Pretzel   Mochi  Waffle  Peanut \n    310     285     342     298     265 ",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "plot-gap": {
+  "before": [
+   {
+    "name": "food",
+    "kind": "number",
+    "values": [
+     "40",
+     "35",
+     "45"
+    ],
+    "labels": [
+     "Biscuit",
+     "Pretzel",
+     "Mochi"
+    ]
+   }
+  ],
+  "lines": {
+   "barplot(food)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi"
+      ]
+     }
+    ],
+    "passed": true,
+    "plot": {
+     "values": [
+      40,
+      35,
+      45
+     ],
+     "labels": [
+      "Biscuit",
+      "Pretzel",
+      "Mochi"
+     ],
+     "title": "",
+     "side": ""
+    }
+   },
+   "mean(food)": {
+    "printed": "[1] 40",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "c(food)": {
+    "printed": "Biscuit Pretzel   Mochi \n     40      35      45 ",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "plot-type": {
+  "before": [
+   {
+    "name": "genes",
+    "kind": "number",
+    "values": [
+     "12",
+     "30",
+     "18",
+     "25",
+     "9"
+    ],
+    "labels": [
+     "Biscuit",
+     "Pretzel",
+     "Mochi",
+     "Waffle",
+     "Peanut"
+    ]
+   }
+  ],
+  "lines": {
+   "barplot(genes)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "genes",
+      "kind": "number",
+      "values": [
+       "12",
+       "30",
+       "18",
+       "25",
+       "9"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": true,
+    "plot": {
+     "values": [
+      12,
+      30,
+      18,
+      25,
+      9
+     ],
+     "labels": [
+      "Biscuit",
+      "Pretzel",
+      "Mochi",
+      "Waffle",
+      "Peanut"
+     ],
+     "title": "",
+     "side": ""
+    }
+   },
+   "mean(genes)": {
+    "printed": "[1] 18.8",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "genes",
+      "kind": "number",
+      "values": [
+       "12",
+       "30",
+       "18",
+       "25",
+       "9"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "title-tiles": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "310",
+     "285",
+     "342",
+     "298",
+     "265"
+    ],
+    "labels": [
+     "Biscuit",
+     "Pretzel",
+     "Mochi",
+     "Waffle",
+     "Peanut"
+    ]
+   }
+  ],
+  "lines": {
+   "barplot(weights, main = \"Pip’s litter\")": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": true,
+    "plot": {
+     "values": [
+      310,
+      285,
+      342,
+      298,
+      265
+     ],
+     "labels": [
+      "Biscuit",
+      "Pretzel",
+      "Mochi",
+      "Waffle",
+      "Peanut"
+     ],
+     "title": "Pip’s litter",
+     "side": ""
+    }
+   },
+   "barplot(weights)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false,
+    "plot": {
+     "values": [
+      310,
+      285,
+      342,
+      298,
+      265
+     ],
+     "labels": [
+      "Biscuit",
+      "Pretzel",
+      "Mochi",
+      "Waffle",
+      "Peanut"
+     ],
+     "title": "",
+     "side": ""
+    }
+   },
+   "barplot(weights, ylab = \"Pip’s litter\")": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "310",
+       "285",
+       "342",
+       "298",
+       "265"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false,
+    "plot": {
+     "values": [
+      310,
+      285,
+      342,
+      298,
+      265
+     ],
+     "labels": [
+      "Biscuit",
+      "Pretzel",
+      "Mochi",
+      "Waffle",
+      "Peanut"
+     ],
+     "title": "",
+     "side": "Pip’s litter"
+    }
+   }
+  }
+ },
+ "side-gap": {
+  "before": [
+   {
+    "name": "genes",
+    "kind": "number",
+    "values": [
+     "12",
+     "30",
+     "18",
+     "25",
+     "9"
+    ],
+    "labels": [
+     "Biscuit",
+     "Pretzel",
+     "Mochi",
+     "Waffle",
+     "Peanut"
+    ]
+   }
+  ],
+  "lines": {
+   "barplot(genes, main = \"Gene readings\", ylab = \"Reading\")": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "genes",
+      "kind": "number",
+      "values": [
+       "12",
+       "30",
+       "18",
+       "25",
+       "9"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": true,
+    "plot": {
+     "values": [
+      12,
+      30,
+      18,
+      25,
+      9
+     ],
+     "labels": [
+      "Biscuit",
+      "Pretzel",
+      "Mochi",
+      "Waffle",
+      "Peanut"
+     ],
+     "title": "Gene readings",
+     "side": "Reading"
+    }
+   },
+   "barplot(genes, main = \"Gene readings\", ylab = Reading)": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'Reading' not found",
+    "stored": [
+     {
+      "name": "genes",
+      "kind": "number",
+      "values": [
+       "12",
+       "30",
+       "18",
+       "25",
+       "9"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi",
+       "Waffle",
+       "Peanut"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "title-type": {
+  "before": [
+   {
+    "name": "food",
+    "kind": "number",
+    "values": [
+     "40",
+     "35",
+     "45"
+    ],
+    "labels": [
+     "Biscuit",
+     "Pretzel",
+     "Mochi"
+    ]
+   }
+  ],
+  "lines": {
+   "barplot(food, main = \"Dinner\")": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi"
+      ]
+     }
+    ],
+    "passed": true,
+    "plot": {
+     "values": [
+      40,
+      35,
+      45
+     ],
+     "labels": [
+      "Biscuit",
+      "Pretzel",
+      "Mochi"
+     ],
+     "title": "Dinner",
+     "side": ""
+    }
+   },
+   "barplot(food, ylab = \"Dinner\")": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi"
+      ]
+     }
+    ],
+    "passed": false,
+    "plot": {
+     "values": [
+      40,
+      35,
+      45
+     ],
+     "labels": [
+      "Biscuit",
+      "Pretzel",
+      "Mochi"
+     ],
+     "title": "",
+     "side": "Dinner"
+    }
+   },
+   "barplot(food, main = Dinner)": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'Dinner' not found",
+    "stored": [
+     {
+      "name": "food",
+      "kind": "number",
+      "values": [
+       "40",
+       "35",
+       "45"
+      ],
+      "labels": [
+       "Biscuit",
+       "Pretzel",
+       "Mochi"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "fin-store": {
+  "before": [],
+  "lines": {
+   "weights <- c(Noodle = 255, Pickle = 320)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "255",
+       "320"
+      ],
+      "labels": [
+       "Noodle",
+       "Pickle"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights <- c(Noodle = 255, Pickle = 255)": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "255",
+       "255"
+      ],
+      "labels": [
+       "Noodle",
+       "Pickle"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "fin-mean": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "255",
+     "320",
+     "290",
+     "335"
+    ],
+    "labels": [
+     "Noodle",
+     "Pickle",
+     "Dumpling",
+     "Truffle"
+    ]
+   }
+  ],
+  "lines": {
+   "mean(weights)": {
+    "printed": "[1] 300",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "255",
+       "320",
+       "290",
+       "335"
+      ],
+      "labels": [
+       "Noodle",
+       "Pickle",
+       "Dumpling",
+       "Truffle"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "max(weights)": {
+    "printed": "[1] 335",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "255",
+       "320",
+       "290",
+       "335"
+      ],
+      "labels": [
+       "Noodle",
+       "Pickle",
+       "Dumpling",
+       "Truffle"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "length(weights)": {
+    "printed": "[1] 4",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "255",
+       "320",
+       "290",
+       "335"
+      ],
+      "labels": [
+       "Noodle",
+       "Pickle",
+       "Dumpling",
+       "Truffle"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "fin-pick": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "255",
+     "320",
+     "290",
+     "335"
+    ],
+    "labels": [
+     "Noodle",
+     "Pickle",
+     "Dumpling",
+     "Truffle"
+    ]
+   }
+  ],
+  "lines": {
+   "weights[\"Truffle\"]": {
+    "printed": "Truffle \n    335 ",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "255",
+       "320",
+       "290",
+       "335"
+      ],
+      "labels": [
+       "Noodle",
+       "Pickle",
+       "Dumpling",
+       "Truffle"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights[Truffle]": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'Truffle' not found",
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "255",
+       "320",
+       "290",
+       "335"
+      ],
+      "labels": [
+       "Noodle",
+       "Pickle",
+       "Dumpling",
+       "Truffle"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "fin-filter": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "255",
+     "320",
+     "290",
+     "335"
+    ],
+    "labels": [
+     "Noodle",
+     "Pickle",
+     "Dumpling",
+     "Truffle"
+    ]
+   }
+  ],
+  "lines": {
+   "weights[weights < 300]": {
+    "printed": "  Noodle Dumpling \n     255      290 ",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "255",
+       "320",
+       "290",
+       "335"
+      ],
+      "labels": [
+       "Noodle",
+       "Pickle",
+       "Dumpling",
+       "Truffle"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "weights[weights > 300]": {
+    "printed": " Pickle Truffle \n    320     335 ",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "255",
+       "320",
+       "290",
+       "335"
+      ],
+      "labels": [
+       "Noodle",
+       "Pickle",
+       "Dumpling",
+       "Truffle"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "fin-mend": {
+  "before": [
+   {
+    "name": "average",
+    "kind": "number",
+    "values": [
+     "312.3333"
+    ]
+   }
+  ],
+  "lines": {
+   "round(average, digits = 1)": {
+    "printed": "[1] 312.3",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "average",
+      "kind": "number",
+      "values": [
+       "312.3333"
+      ]
+     }
+    ],
+    "passed": true
+   },
+   "round(average digits = 1)": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:15: unexpected symbol\n1: round(average digits\n                  ^",
+    "stored": [
+     {
+      "name": "average",
+      "kind": "number",
+      "values": [
+       "312.3333"
+      ]
+     }
+    ],
+    "passed": false
+   },
+   "round(average+ digits = 1)": {
+    "printed": "",
+    "warnings": [],
+    "error": "<text>:1:23: unexpected '='\n1: round(average+ digits =\n                          ^",
+    "stored": [
+     {
+      "name": "average",
+      "kind": "number",
+      "values": [
+       "312.3333"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ },
+ "fin-plot": {
+  "before": [
+   {
+    "name": "weights",
+    "kind": "number",
+    "values": [
+     "255",
+     "320",
+     "290",
+     "335"
+    ],
+    "labels": [
+     "Noodle",
+     "Pickle",
+     "Dumpling",
+     "Truffle"
+    ]
+   }
+  ],
+  "lines": {
+   "barplot(weights, main = \"New litter\", ylab = \"Grams\")": {
+    "printed": "",
+    "warnings": [],
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "255",
+       "320",
+       "290",
+       "335"
+      ],
+      "labels": [
+       "Noodle",
+       "Pickle",
+       "Dumpling",
+       "Truffle"
+      ]
+     }
+    ],
+    "passed": true,
+    "plot": {
+     "values": [
+      255,
+      320,
+      290,
+      335
+     ],
+     "labels": [
+      "Noodle",
+      "Pickle",
+      "Dumpling",
+      "Truffle"
+     ],
+     "title": "New litter",
+     "side": "Grams"
+    }
+   },
+   "barplot(weights, main = \"New litter\", ylab = Grams)": {
+    "printed": "",
+    "warnings": [],
+    "error": "object 'Grams' not found",
+    "stored": [
+     {
+      "name": "weights",
+      "kind": "number",
+      "values": [
+       "255",
+       "320",
+       "290",
+       "335"
+      ],
+      "labels": [
+       "Noodle",
+       "Pickle",
+       "Dumpling",
+       "Truffle"
+      ]
+     }
+    ],
+    "passed": false
+   }
+  }
+ }
+}

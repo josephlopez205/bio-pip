@@ -1,23 +1,48 @@
-Open with the problem, in two or three sentences. Don't repeat the section
-title here: the page already shows it.
+<Dig>
 
-<Pip say="One short, friendly line. This is also the hint Pip gives from the dock." />
+<Move
+  title="Open with something to do"
+  ask="One line on what to try. The page already shows the section's title, so don't repeat it."
+>
 
-Put the interactive widget here. When the student finishes its task, the widget
-should emit `action:correct` with `final: true`, which completes the checkpoint.
+Put the interactive widget here. If the student has to finish something first,
+give the Move a `task` (what to say if they press Continue early) and a `hint`,
+and have the widget emit `action:correct` with `final: true`.
 
-<Predict prompt="Ask for a guess before you show the answer.">
+<Pip say="One short, friendly line." />
+
+</Move>
+
+<Move title="Ask one question at a time">
+
+<Pick
+  answer={0}
+  yes="Say why it's right."
+  hint="Point at the idea, not at the answer."
+  options={[
+    { text: "The right answer" },
+    { text: "A tempting mistake", note: "Say what this one misses." },
+  ]}
+>
 
 Then explain what happened, and why.
 
-</Predict>
-
 <DigDeeper title="The formula">
 
-$$ p = \frac{\text{mismatches}}{\text{sites}} $$
+$$ p = \frac{\text{sites that differ}}{\text{sites compared}} $$
 
 </DigDeeper>
 
-<Checkpoint id="intro" />
+</Pick>
+
+</Move>
+
+<Move title="Take home">
 
 <RecapCard bullets={["First takeaway.", "Second takeaway.", "Third takeaway."]} />
+
+</Move>
+
+<Checkpoint id="intro" />
+
+</Dig>

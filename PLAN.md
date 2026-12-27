@@ -286,6 +286,13 @@ Deep links to a section **and step** (`?step=5`) so teachers can share an exact 
 
 ---
 
+### The R path
+
+Four lessons in base R for students who have never coded: Talking to R (built: sums, names, text, mending errors, vectors, functions, a practice challenge, picking values, TRUE/FALSE, filtering, a first plot, a final check), then tables, plots, and writing functions.
+One new idea per section. Each is watched once, then practised as tap tiles, fill the gap, type the line. Mending, mixed practice and the final check add nothing new and are typed throughout.
+
+---
+
 ## 7. Accessibility & inclusivity
 - WCAG 2.1 AA: contrast, focus rings, full keyboard use of matrix (arrow keys between cells, `Enter` to select) and tree (arrow keys between nodes).
 - Every visual has a **text twin**: screen-reader descriptions generated from the current step ("Merged Human and Chimp at height 0.05. Four clusters remain.") via `aria-live`.

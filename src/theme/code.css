@@ -1,0 +1,540 @@
+/* ---------- writing R: the student's line, R's answer, and what R remembers ---------- */
+code,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  font-variant-ligatures: none; /* <- must look like the two signs you type */
+}
+pre {
+  margin: 0;
+}
+.run-body > pre {
+  padding: 16px 20px;
+  overflow-x: auto;
+  font-size: var(--t-3);
+  background: var(--tunnel);
+  border-radius: var(--r-s);
+}
+.recap code,
+.run-head p code,
+.say code,
+.yard-run h2 code,
+.pick-why code {
+  padding: 1px 6px;
+  background: var(--white);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.code-task {
+  position: relative;
+  display: grid;
+  gap: var(--s-2);
+}
+.code-task > * {
+  min-width: 0;
+  margin: 0;
+}
+.code-round {
+  justify-self: start;
+}
+.code-card {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 72px;
+  padding: 10px 8px 10px 18px;
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: var(--r);
+}
+.code-card:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.r-line {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 0;
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  font-size: var(--t-3);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+textarea.r-line {
+  display: block;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  resize: none;
+}
+textarea.r-line:focus {
+  outline: none;
+  box-shadow: none;
+}
+.r-line:disabled,
+.r-gap:disabled {
+  color: inherit;
+  opacity: 1;
+}
+.r-gap {
+  max-width: 100%;
+  height: 44px;
+  padding: 0 1ch;
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  background: var(--paper);
+  border: 0;
+  border-bottom: 4px solid var(--rock);
+  border-radius: 6px 6px 0 0;
+}
+.r-gap:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.chip {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 6px 14px 4px;
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  font-size: var(--t-3);
+  font-weight: 600;
+  line-height: 1.2;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-bottom-width: 6px;
+  border-radius: 12px;
+}
+.chip:hover:not(:disabled) {
+  background: var(--paper);
+}
+.chip:active:not(:disabled) {
+  transform: translateY(4px);
+  border-bottom-width: 2px;
+}
+.chips .chip:disabled {
+  color: transparent;
+  background: transparent;
+  border-color: var(--line);
+  border-style: dashed;
+  cursor: default;
+}
+.r-line--tiles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.chip.is-placed {
+  background: var(--tunnel);
+}
+.chip.is-placed:disabled {
+  color: var(--ink);
+  border-bottom-width: 2px;
+  cursor: default;
+}
+.chip-next {
+  width: 48px;
+  height: 48px;
+  border: 2px dashed var(--ink-soft);
+  border-radius: 12px;
+}
+
+/* signs that hide on phone keyboards */
+.r-keys {
+  display: none;
+  gap: 6px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+}
+.r-keys button {
+  flex: 1 0 auto;
+  min-width: 46px;
+  height: 46px;
+  padding: 0 8px;
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  font-weight: 600;
+  background: var(--tunnel);
+  border: 0;
+  border-radius: 10px;
+}
+@media (pointer: coarse) {
+  .r-keys {
+    display: flex;
+  }
+}
+
+/* R's own words: always dark, always this typeface, never in Pip's bubble */
+.r-says {
+  display: grid;
+  gap: 8px;
+  padding: 12px 18px 14px;
+  color: var(--paper);
+  background: var(--bedrock);
+  border-radius: var(--r);
+}
+.r-says--error {
+  background: var(--rock);
+}
+.r-says h2,
+.shelf h2 {
+  font-family: var(--font-body);
+  font-size: var(--t-1);
+  font-weight: 600;
+}
+.r-says pre {
+  font-size: var(--t-3);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.r-quiet {
+  font-style: italic;
+}
+.r-quiet code {
+  font-style: normal;
+}
+.r-spot mark {
+  color: var(--ink);
+  background: var(--go);
+  border-radius: 4px;
+}
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.compare > div {
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-s);
+}
+.compare dt {
+  font-size: var(--t-1);
+  font-weight: 600;
+}
+.compare dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.compare pre {
+  white-space: pre-wrap;
+}
+
+/* a plank with a labelled box for every name */
+.shelf {
+  display: grid;
+  gap: 8px;
+}
+.shelf-empty {
+  padding: 8px 0 10px;
+  color: var(--ink-soft);
+  border-bottom: 8px solid #a9825b;
+}
+.shelf ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  margin: 0;
+  padding: 0 8px;
+  list-style: none;
+  border-bottom: 8px solid #a9825b;
+}
+.shelf li {
+  display: grid;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+.shelf li.is-new {
+  animation: shelf-drop 380ms var(--ease-spring) both;
+}
+@keyframes shelf-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+.shelf-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.shelf-slot {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  min-width: 48px;
+  padding: 8px 10px;
+}
+.shelf-slot + .shelf-slot {
+  border-left: 2px dashed var(--line);
+}
+.shelf-slot small {
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+.shelf-name {
+  padding: 3px 12px;
+  font-weight: 700;
+  text-align: center;
+  background: var(--tunnel);
+  border-top: 2px solid var(--ink);
+}
+
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.parts > div {
+  flex: 1 1 150px;
+  padding-top: 8px;
+  border-top: 4px solid var(--clay);
+}
+.parts dt {
+  font-size: var(--t-3);
+  font-weight: 700;
+}
+.parts dd {
+  margin: 0;
+  line-height: 1.4;
+}
+.r-plot {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  border-radius: var(--r-s);
+}
+.r-plot svg {
+  display: block;
+  width: 100%;
+  font-family: var(--font-body);
+}
+.r-plot figcaption {
+  padding: 0 12px 8px;
+  font-size: var(--t-1);
+  text-align: center;
+}
+.shelf-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.notebook {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px 20px 34px;
+  background: linear-gradient(90deg, transparent 20px, var(--clay) 20px 22px, transparent 22px), var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-s) var(--r) var(--r) var(--r-s);
+}
+.notebook h2 {
+  font-size: var(--t-3);
+}
+.notebook ol {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.notebook li {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+}
+.notebook li > span {
+  font-weight: 600;
+}
+.notebook li.is-blank > span {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.notebook code,
+.notebook pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.more-body pre {
+  padding: 12px 14px;
+  overflow-x: auto;
+  background: var(--tunnel);
+  border-radius: var(--r-s);
+}
+.watch-after {
+  max-width: 62ch;
+}
+.code-help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.asleep {
+  padding: 10px 14px;
+  background: var(--tunnel);
+  border-radius: var(--r-s);
+}
+.words dl {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0 16px 16px;
+}
+.words dl > div {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 12px;
+}
+.words dt {
+  font-weight: 700;
+}
+.words dd {
+  margin: 0;
+}
+.words dd code {
+  display: block;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.wake {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+  padding: var(--s-3) 0;
+  text-align: center;
+}
+.wake p {
+  max-width: 46ch;
+}
+.wake-r {
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 132px;
+  font-family: var(--font-display);
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--paper);
+  background: var(--ink-soft);
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  transition: background-color 400ms;
+}
+.wake-r.is-waking {
+  animation: wake-breathe 1.6s ease-in-out infinite alternate;
+}
+.wake-r.is-awake {
+  background: var(--grass);
+}
+@keyframes wake-breathe {
+  to {
+    transform: scale(1.07);
+  }
+}
+
+/* ---------- the practice yard ---------- */
+.yard,
+.yard-run {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 768px;
+}
+.yard-run h2 {
+  font-family: var(--font-body);
+  font-size: var(--t-3);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.yard-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.yard-pick legend {
+  padding: 0 0 8px;
+  font-weight: 600;
+}
+.yard-pick .btn {
+  flex-direction: column;
+  gap: 2px;
+  padding-inline: 14px;
+}
+.yard-pick small {
+  font-size: var(--t-1);
+  font-weight: 400;
+}
+.yard-pick .btn[aria-pressed="true"] {
+  background: var(--tunnel);
+  border-bottom-width: 2px;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.yard-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--r);
+}
+.yard-bar .run-say {
+  flex: 1 1 260px;
+}
+.yard-bar--ok {
+  background: var(--ok);
+}
+.yard-bar--no {
+  background: var(--no);
+}
+.yard-wake {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+}
+.finds-lesson {
+  display: grid;
+  gap: var(--s-2);
+}
+.finds-lesson + .finds-lesson {
+  margin-top: var(--s-5);
+}
+
+@media (max-width: 599px) {
+  .code-card {
+    padding-left: 12px;
+  }
+  .chip {
+    padding-inline: 11px;
+  }
+  .shelf-slot {
+    padding-inline: 6px;
+  }
+}

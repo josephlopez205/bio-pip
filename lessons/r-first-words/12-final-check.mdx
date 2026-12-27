@@ -1,0 +1,76 @@
+<Dig>
+
+<Move title="A new litter arrives" ask="Four pups you’ve never met, with made-up weights as before. Hints are there if you want them.">
+
+<RTasks ids="fin-store fin-mean fin-pick" />
+
+</Move>
+
+<Move title="In plain words, what does this do?">
+
+```r
+weights[weights < 300]
+```
+
+<Pick
+  answer={2}
+  yes="Yes. You can read R now, as well as write it."
+  hint="Read the inside first, then the brackets."
+  options={[
+    { text: "It says TRUE or FALSE for each pup", note: "The inside part does that. The square brackets then use it to pick." },
+    { text: "It picks the pup in place 300", note: "That would be weights[300]. Here there’s a question inside." },
+    { text: "It shows the weights that are under 300 g" },
+  ]}
+/>
+
+</Move>
+
+<Move title="Work with it">
+
+<RTasks ids="fin-filter fin-mend" />
+
+</Move>
+
+<Move title="Show it">
+
+<RTasks ids="fin-plot" />
+
+</Move>
+
+<Move title="Pip’s page is full">
+
+<RecapCard bullets={[
+  "You can store data, ask functions about it, pick from it, filter it and draw it.",
+  "You can read an error and mend the line.",
+]} />
+
+<Notebook />
+
+<DigDeeper title="Take R home">
+
+Everything you typed works the same on your own computer. This part is optional.
+
+1. Install R, the language itself: [cran.r-project.org](https://cran.r-project.org/)
+2. Install RStudio, a program that makes R nicer to use: [posit.co/download/rstudio-desktop](https://posit.co/download/rstudio-desktop/)
+3. Open RStudio, choose File, New File, R Script, and paste this in. Run it line by line.
+
+```r
+# Pip's litter (made-up data)
+weights <- c(Biscuit = 310, Pretzel = 285, Mochi = 342, Waffle = 298, Peanut = 265)
+
+mean(weights)
+weights["Mochi"]
+weights[weights > 300]
+
+barplot(weights, main = "Pip's litter", ylab = "Grams")
+```
+
+Lines that start with `#` are notes for people. R skips them.
+
+</DigDeeper>
+
+</Move>
+
+<Checkpoint id="final-check" />
+
+</Dig>

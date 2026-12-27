@@ -1,0 +1,61 @@
+<Dig>
+
+<Move title="Warm-up: ask the question">
+
+<RTasks ids="recall-over" />
+
+</Move>
+
+<Move title="Who will be left?" ask="weights holds 310, 285, 342, 298 and 265. You run this:">
+
+```r
+weights[weights > 300]
+```
+
+<Pick
+  code
+  answer={1}
+  yes="That’s what we’d expect. Let’s run it."
+  hint="Work out the part inside the square brackets first."
+  options={[
+    { text: "TRUE FALSE TRUE FALSE FALSE", note: "That’s the inside part on its own. The brackets then use it to pick." },
+    { text: "310 342" },
+    { text: "285 298 265", note: "Those are the FALSE ones. The brackets keep the TRUE ones." },
+  ]}
+/>
+
+</Move>
+
+<Move title="Watch it work">
+
+<RWatch id="watch-filter" />
+
+</Move>
+
+<Move title="Your turn: keep only some">
+
+<RTasks ids="filt-light filt-gap filt-names filt-type" />
+
+</Move>
+
+<Move title="One step harder">
+
+<RTasks ids="filt-store filt-white" />
+
+</Move>
+
+<Move title="Take home">
+
+<RecapCard bullets={[
+  "Put a question inside `[ ]` and R keeps the values where it’s TRUE.",
+  "Say the row’s name twice: `weights[weights > 300]`.",
+  "You can ask about one row and pick from another, if they’re in the same order.",
+]} />
+
+<Notebook />
+
+</Move>
+
+<Checkpoint id="only-the-heavy-ones" />
+
+</Dig>

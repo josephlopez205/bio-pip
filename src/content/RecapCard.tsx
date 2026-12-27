@@ -1,19 +1,14 @@
-interface RecapCardProps {
-  bullets: string[];
-}
+import { withCode } from "@/lib/withCode";
 
-/** Three takeaways at the end of a section, each marked by a stained band (PLAN.md 3.4). */
-export function RecapCard({ bullets }: RecapCardProps) {
+/** The takeaways at the end of a section. */
+export function RecapCard({ bullets }: { bullets: string[] }) {
   return (
-    <section className="recap" aria-label="Recap">
-      <p className="recap-title">
-        <span className="tape">Take home</span>
-      </p>
-      <ul>
-        {bullets.map((b) => (
-          <li key={b}>{b}</li>
-        ))}
-      </ul>
-    </section>
+    <ul className="recap">
+      {bullets.map((b) => (
+        <li key={b}>
+          <span>{withCode(b)}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

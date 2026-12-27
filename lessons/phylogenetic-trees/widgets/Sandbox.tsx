@@ -95,7 +95,6 @@ export function Sandbox() {
           key={`${method}-${distance}-${formatAlignment(parsed.alignment)}`}
           alignment={parsed.alignment}
           distance={distance}
-          mode="explore"
         />
       )}
     </div>

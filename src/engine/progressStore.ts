@@ -1,95 +1,99 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { dayKey, masteryFor, type Mastery } from "./rewards";
 
-const SCHEMA_VERSION = 2;
+const SCHEMA_VERSION = 3;
 
-const key = (lessonSlug: string, id: string) => `${lessonSlug}:${id}`;
+export const progressKey = (lessonSlug: string, sectionId: string) => `${lessonSlug}:${sectionId}`;
 
-interface ProgressState {
-  schemaVersion: number;
-  completedCheckpoints: Record<string, true>; // `${lessonSlug}:${checkpointId}`
-  completedSections: Record<string, true>; // `${lessonSlug}:${sectionId}`
-  lastSection: Record<string, string>; // lessonSlug -> sectionId the student last opened
-  hintUsage: Record<string, number>; // section/checkpoint id -> times "show me" used
-  quizScores: Record<string, number>; // lessonSlug -> fraction correct
-  completeCheckpoint: (lessonSlug: string, checkpointId: string, sectionId?: string | null) => void;
-  completeSection: (lessonSlug: string, sectionId: string) => void;
+/** A section the student is partway through. */
+export interface Attempt {
+  /** Which move they're on. */
+  move: number;
+  /** The step inside that move, for widgets with several. */
+  step: number;
+  hints: number;
+  skipped: boolean;
+}
+
+const FRESH: Attempt = { move: 0, step: 0, hints: 0, skipped: false };
+
+/** What gets saved. Record keys are `${lessonSlug}:${sectionId}` unless noted. */
+export interface SavedProgress {
+  /** Best mastery so far. A section with an entry here is finished. */
+  mastery: Record<string, Mastery>;
+  attempts: Record<string, Attempt>;
+  /** lessonSlug -> the section last opened. */
+  lastSection: Record<string, string>;
+  /** The lesson last opened. */
+  lastLesson?: string;
+  /** Day ("2026-12-27") -> rounds finished. */
+  rounds: Record<string, number>;
+}
+
+interface ProgressState extends SavedProgress {
   visitSection: (lessonSlug: string, sectionId: string) => void;
-  recordHintUsed: (id: string) => void;
-  recordQuizScore: (lessonSlug: string, score: number) => void;
-  isCheckpointComplete: (lessonSlug: string, checkpointId: string) => boolean;
+  /** Change the current attempt, starting one if needed. */
+  updateAttempt: (key: string, change: (a: Attempt) => Partial<Attempt>) => void;
+  addRound: () => void;
+  /** Ends the attempt. Returns what this run earned; the saved best only ever goes up. */
+  finishSection: (key: string) => Mastery;
   resetLesson: (lessonSlug: string) => void;
+}
+
+/** Bring older saves up to date. Sections finished before mastery existed count as "dug up". */
+export function migrateProgress(persisted: unknown, version: number): SavedProgress {
+  const old = (persisted ?? {}) as Partial<SavedProgress> & { completedSections?: Record<string, true> };
+  if (version >= SCHEMA_VERSION) return old as SavedProgress;
+  return {
+    mastery: Object.fromEntries(Object.keys(old.completedSections ?? {}).map((k) => [k, 1 as Mastery])),
+    attempts: {},
+    lastSection: old.lastSection ?? {},
+    rounds: {},
+  };
 }
 
 export const useProgressStore = create<ProgressState>()(
   persist(
     (set, get) => ({
-      schemaVersion: SCHEMA_VERSION,
-      completedCheckpoints: {},
-      completedSections: {},
+      mastery: {},
+      attempts: {},
       lastSection: {},
-      hintUsage: {},
-      quizScores: {},
-      completeCheckpoint: (lessonSlug, checkpointId, sectionId) =>
-        set((s) => ({
-          completedCheckpoints: { ...s.completedCheckpoints, [key(lessonSlug, checkpointId)]: true },
-          completedSections: sectionId
-            ? { ...s.completedSections, [key(lessonSlug, sectionId)]: true }
-            : s.completedSections,
-        })),
-      completeSection: (lessonSlug, sectionId) =>
-        set((s) =>
-          s.completedSections[key(lessonSlug, sectionId)]
-            ? s
-            : { completedSections: { ...s.completedSections, [key(lessonSlug, sectionId)]: true } }
-        ),
+      rounds: {},
       visitSection: (lessonSlug, sectionId) =>
         set((s) =>
-          s.lastSection[lessonSlug] === sectionId
+          s.lastSection[lessonSlug] === sectionId && s.lastLesson === lessonSlug
             ? s
-            : { lastSection: { ...s.lastSection, [lessonSlug]: sectionId } }
+            : { lastLesson: lessonSlug, lastSection: { ...s.lastSection, [lessonSlug]: sectionId } }
         ),
-      recordHintUsed: (id) =>
-        set((s) => ({ hintUsage: { ...s.hintUsage, [id]: (s.hintUsage[id] ?? 0) + 1 } })),
-      recordQuizScore: (lessonSlug, score) =>
-        set((s) => ({ quizScores: { ...s.quizScores, [lessonSlug]: score } })),
-      isCheckpointComplete: (lessonSlug, checkpointId) =>
-        !!get().completedCheckpoints[key(lessonSlug, checkpointId)],
+      updateAttempt: (key, change) =>
+        set((s) => {
+          const now = s.attempts[key] ?? FRESH;
+          return { attempts: { ...s.attempts, [key]: { ...now, ...change(now) } } };
+        }),
+      addRound: () =>
+        set((s) => {
+          const today = dayKey(new Date());
+          return { rounds: { ...s.rounds, [today]: (s.rounds[today] ?? 0) + 1 } };
+        }),
+      finishSection: (key) => {
+        const earned = masteryFor(get().attempts[key] ?? FRESH);
+        get().addRound();
+        set((s) => {
+          const { [key]: _done, ...attempts } = s.attempts;
+          const best = Math.max(earned, s.mastery[key] ?? 0) as Mastery;
+          return { attempts, mastery: { ...s.mastery, [key]: best } };
+        });
+        return earned;
+      },
       resetLesson: (lessonSlug) =>
         set((s) => {
-          const drop = <T,>(rec: Record<string, T>) =>
+          const keep = <T,>(rec: Record<string, T>) =>
             Object.fromEntries(Object.entries(rec).filter(([k]) => !k.startsWith(`${lessonSlug}:`)));
-          const lastSection = { ...s.lastSection };
-          delete lastSection[lessonSlug];
-          const quizScores = { ...s.quizScores };
-          delete quizScores[lessonSlug];
-          return {
-            completedCheckpoints: drop(s.completedCheckpoints) as Record<string, true>,
-            completedSections: drop(s.completedSections) as Record<string, true>,
-            lastSection,
-            quizScores,
-          };
+          const { [lessonSlug]: _last, ...lastSection } = s.lastSection;
+          return { mastery: keep(s.mastery), attempts: keep(s.attempts), lastSection };
         }),
     }),
-    {
-      name: "pip-bio-garden:progress",
-      version: SCHEMA_VERSION,
-      migrate: (persisted, version) => {
-        const old = (persisted ?? {}) as Partial<ProgressState>;
-        if (version < 2) {
-          return { ...old, completedSections: {}, lastSection: {}, schemaVersion: SCHEMA_VERSION } as ProgressState;
-        }
-        return old as ProgressState;
-      },
-    }
+    { name: "pip-bio-garden:progress", version: SCHEMA_VERSION, migrate: migrateProgress as never }
   )
 );
-
-/** Selector helper: is a section done? */
-export function isSectionDone(
-  completed: Record<string, true>,
-  lessonSlug: string,
-  sectionId: string
-): boolean {
-  return !!completed[key(lessonSlug, sectionId)];
-}

@@ -1,24 +1,47 @@
-Two lineages that share a recent ancestor have had less time to accumulate
-independent mutations than two that split long ago. That's the entire idea
-behind using sequence differences as a proxy for evolutionary distance.
+<Dig>
 
-<Pip say="Press 'Let time pass' a few times and watch the two lineages drift apart, base by base." />
+<Move
+  title="Let time pass"
+  ask="One ancestor splits into two lineages. Each press adds two random mutations to each. Press it five times and compare the two counts."
+  task="Let time pass at least five times first."
+  hint="Press “Let time pass” until five presses are done. Watch the two numbers drift apart."
+>
 
 <EvolutionSimulatorLite ancestor="ATGCGATCCGTAAGCTTACGGATCCGTAAG" />
 
-<Predict prompt="If you let time pass 20 times instead of 2, will the two lineages necessarily differ at 20 positions?">
+</Move>
 
-Not exactly — eventually the same site can mutate more than once (even back
-to its original base), so the number of visible differences grows slower
-than the number of real mutation events. We'll measure that gap in the next
-two sections.
+<Move title="20 mutations hit two lineages. How many differences will you see?">
 
-</Predict>
+<Pick
+  answer={1}
+  yes="Yes! Some of them land on a letter that already changed."
+  hint="What happens when a mutation lands on a letter that has already changed?"
+  options={[
+    { text: "Always exactly 20", note: "That’s only true if every mutation hits a fresh letter. Some land where one already did." },
+    { text: "20 or fewer" },
+    { text: "More than 20", note: "One mutation changes one letter, so it can’t add more than one difference." },
+  ]}
+>
+
+The same letter can mutate twice, and can even change back. So the differences
+you can see grow more slowly than the mutations that really happened. The next
+two sections measure that gap.
+
+</Pick>
+
+</Move>
+
+<Move title="Take home">
+
+<RecapCard bullets={[
+  "The longer two lineages are apart, the more mutations each collects on its own.",
+  "Differences between sequences stand in for time, but not perfectly.",
+  "One letter can mutate more than once, and that hides change.",
+]} />
+
+</Move>
 
 <Checkpoint id="mutations-over-time" />
 
-<RecapCard bullets={[
-  "Independent mutations accumulate the longer two lineages have been separated.",
-  "Visible sequence differences are a proxy for time/distance, not a perfect one.",
-  "The same site can mutate more than once — more on this next.",
-]} />
+</Dig>

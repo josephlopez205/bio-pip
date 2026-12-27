@@ -1,21 +1,53 @@
-The simplest distance between two aligned sequences is the fraction of
-sites that differ — the **p-distance**:
+<Dig>
 
-<DigDeeper title="The formula">
-
-$$ p = \frac{\text{number of mismatched sites}}{\text{number of compared sites}} $$
-
-Gap characters aren't counted as sites either way.
-
-</DigDeeper>
-
-<Pip say="Click every mismatch between Human and Gorilla. I'll keep the running count." />
+<Move
+  title="Spot the differences"
+  ask="Tap every column where Human and Gorilla have different letters."
+  task="Some differences are still hiding. Find them all first."
+  hint="Compare top and bottom, one column at a time. Both differences are in the last ten letters."
+>
 
 <SequencePairCompare a="ATGCGATCCGTAAGCTTACGGATCCGTAAG" b="ATGCGATCCGTAAGCTTACGGATCCCTAAC" labelA="Human" labelB="Gorilla" />
 
-<Checkpoint id="p-distance" />
+</Move>
+
+<Move title="Two sequences of 20 letters differ at 5. What’s their p-distance?">
+
+<Pick
+  answer={1}
+  yes="Yes! 5 ÷ 20 = 0.25."
+  hint="It’s a fraction: letters that differ, out of letters compared."
+  options={[
+    { text: "5", note: "That’s the count. Divide it by the number of letters compared." },
+    { text: "0.25" },
+    { text: "4", note: "That’s 20 ÷ 5, which is upside down. The differences go on top." },
+  ]}
+>
+
+The **p-distance** is the fraction of compared sites that differ. Because it’s
+a fraction, you can compare long sequences with short ones.
+
+<DigDeeper title="The formula">
+
+$$ p = \frac{\text{sites that differ}}{\text{sites compared}} $$
+
+Gaps aren’t counted as sites, on the top or the bottom.
+
+</DigDeeper>
+
+</Pick>
+
+</Move>
+
+<Move title="Take home">
 
 <RecapCard bullets={[
-  "p-distance = fraction of aligned sites that differ.",
-  "It's easy to compute but, as we'll see next, it underestimates true change.",
+  "p-distance is the fraction of aligned sites that differ.",
+  "It’s easy to work out, but it misses some of the real change. That’s next.",
 ]} />
+
+</Move>
+
+<Checkpoint id="p-distance" />
+
+</Dig>

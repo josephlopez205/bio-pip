@@ -19,36 +19,39 @@ export function JCCurvePlot() {
   const hidden = corrected - p;
 
   return (
-    <section className="stage slab" aria-label="Jukes-Cantor correction">
+    <section className="stage" aria-label="Jukes-Cantor correction">
       <div className="stage-panels stage-panels--plot">
         <Plot
+          width={380}
+          height={300}
           points={curve}
           xDomain={[0, 0.75]}
           yDomain={[0, 3]}
-          xLabel="observed p-distance (what you can count)"
+          xLabel="p-distance (what you can count)"
           yLabel="estimated real distance"
           markedPoint={{ x: p, y: corrected }}
-          reference={{ points: reference, label: "if nothing were hidden" }}
+          reference={{ points: reference }}
           label={`Jukes-Cantor curve. At p = ${p.toFixed(2)}, corrected distance is ${corrected.toFixed(3)}.`}
         />
         <div className="readout">
           <label className="slider">
             <span>
-              Observed p-distance <output className="tabular">{p.toFixed(2)}</output>
+              Observed p-distance <output>{p.toFixed(2)}</output>
             </span>
             <input type="range" min={0} max={0.74} step={0.01} value={p} onChange={(e) => setP(Number(e.target.value))} />
           </label>
-          <dl className="readout-values" aria-live="polite">
+          <dl className="numbers" aria-live="polite">
             <div>
-              <dt>JC-corrected distance</dt>
-              <dd className="tabular">{corrected.toFixed(3)}</dd>
+              <dt>Corrected distance</dt>
+              <dd>{corrected.toFixed(3)}</dd>
             </div>
             <div>
               <dt>Hidden changes per site</dt>
-              <dd className="tabular">{hidden.toFixed(3)}</dd>
+              <dd>{hidden.toFixed(3)}</dd>
             </div>
           </dl>
-          <p className="readout-note">
+          <p>Dashed line: where the curve would be if nothing were hidden.</p>
+          <p>
             {p < 0.1
               ? "Barely any gap: close relatives haven't had time to hit the same site twice."
               : p < 0.5

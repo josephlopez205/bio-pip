@@ -1,7 +1,6 @@
 import type { LessonManifest, LessonSection } from "@/engine/lesson";
-import { isSectionDone, useProgressStore } from "@/engine/progressStore";
-
-export type BandState = "stained" | "flagged" | "hollow";
+import { progressKey, useProgressStore } from "@/engine/progressStore";
+import type { Mastery } from "@/engine/rewards";
 
 export interface LessonProgress {
   doneCount: number;
@@ -10,35 +9,23 @@ export interface LessonProgress {
   started: boolean;
   /** The section to resume: last visited if not done, otherwise the first unfinished one. */
   resume: LessonSection;
-  /** Where the tape flag sits (last visited), if anywhere. */
-  flagged: string | null;
-  stateOf: (sectionId: string, currentId?: string | null) => BandState;
-  isDone: (sectionId: string) => boolean;
+  masteryOf: (sectionId: string) => Mastery | undefined;
 }
 
 export function useLessonProgress(lesson: LessonManifest): LessonProgress {
-  const completed = useProgressStore((s) => s.completedSections);
-  const lastSection = useProgressStore((s) => s.lastSection[lesson.slug] ?? null);
+  const mastery = useProgressStore((s) => s.mastery);
+  const lastSection = useProgressStore((s) => s.lastSection[lesson.slug]);
 
-  const isDone = (id: string) => isSectionDone(completed, lesson.slug, id);
-  const doneCount = lesson.sections.filter((s) => isDone(s.id)).length;
-  const firstOpen = lesson.sections.find((s) => !isDone(s.id)) ?? lesson.sections[0];
+  const masteryOf = (id: string): Mastery | undefined => mastery[progressKey(lesson.slug, id)];
+  const doneCount = lesson.sections.filter((s) => masteryOf(s.id)).length;
   const last = lesson.sections.find((s) => s.id === lastSection);
-  const resume = last && !isDone(last.id) ? last : firstOpen;
-  const complete = doneCount === lesson.sections.length;
 
   return {
     doneCount,
     total: lesson.sections.length,
-    complete,
+    complete: doneCount === lesson.sections.length,
     started: doneCount > 0 || !!last,
-    resume,
-    flagged: complete ? null : resume.id,
-    isDone,
-    stateOf: (id, currentId) => {
-      if (isDone(id)) return "stained";
-      if (currentId ? id === currentId : id === resume.id && (doneCount > 0 || !!last)) return "flagged";
-      return "hollow";
-    },
+    resume: last && !masteryOf(last.id) ? last : lesson.sections.find((s) => !masteryOf(s.id)) ?? lesson.sections[0],
+    masteryOf,
   };
 }

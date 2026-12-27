@@ -1,25 +1,42 @@
-Same algorithm, new data, and this time you do every move: find the closest
-pair, work out how high it joins, then fill in the new group's row. Pip's own
-breed tree awaits: Maltese, Bichon, Poodle, Wolf and Fox.
+<Dig>
 
-Each answer moves you on. Stuck? Every step has a hint, but it only opens if
-you ask.
+<Move title="Which two do you expect to join first?" ask="Same method, new animals: Pip’s own family. Five dogs, and this time you do every step.">
 
-<Pip say="Your turn! Find, join, average. If you get stuck, click me and I'll open a hint." expression="idle" />
+<Pick
+  answer={0}
+  yes="Good instinct. Now let’s see if the DNA agrees."
+  hint="Which two are both small, fluffy companion breeds?"
+  options={[
+    { text: "Maltese and Bichon" },
+    { text: "Poodle and Wolf", note: "All dogs come from wolves, but dog breeds are closer to each other than to any wolf." },
+    { text: "Wolf and Fox", note: "They look wild together, but foxes split off long before wolves and dogs did." },
+  ]}
+>
 
-<Predict prompt="Before you start: which two breeds do you expect to merge first, and why?">
+Maltese and Bichon are both small, fluffy companion breeds, and they have the
+most similar sequences in this made-up teaching data.
 
-Maltese and Bichon are both small, fluffy companion breeds with the most
-similar sequences in this teaching dataset, so they're the likely first
-merge. Try it below and check.
+</Pick>
 
-</Predict>
+</Move>
 
-<UpgmaPlayground dataset="dog-breeds" mode="practice" />
+<Move title="Dig it yourself" steps>
+
+<UpgmaDig dataset="dog-breeds" mode="solo" />
+
+</Move>
+
+<Move title="Take home">
+
+<RecapCard bullets={[
+  "The same three steps work on any distance matrix, not just primates.",
+  "Doing it without a guide is how you know you understood the rule.",
+]} />
+
+<Pip say="That’s my whole family tree. The fox is not invited to dinner." />
+
+</Move>
 
 <Checkpoint id="upgma-practice" />
 
-<RecapCard bullets={[
-  "The same UPGMA steps apply to any distance matrix, not just primates.",
-  "Practicing without guided hints is how you confirm you actually understood the rule, not just followed along.",
-]} />
+</Dig>

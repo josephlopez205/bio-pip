@@ -1,0 +1,61 @@
+<Dig>
+
+<Move title="What will R answer?" ask="R is a program that answers one line at a time. You give it this:">
+
+```r
+310 + 285
+```
+
+<Pick
+  code
+  answer={1}
+  yes="Good guess. Let’s run it and see."
+  hint="R works like a calculator here."
+  options={[
+    { text: "310 + 285", note: "R doesn’t repeat the line back. It works out the answer." },
+    { text: "595" },
+    { text: "310285", note: "That’s the two numbers glued together. The + means add." },
+  ]}
+/>
+
+</Move>
+
+<Move title="Watch it work">
+
+<RWatch id="watch-sum" />
+
+</Move>
+
+<Move title="Your turn: build the line">
+
+<RTasks ids="sum-heavier sum-food sum-share" />
+
+</Move>
+
+<Move title="Time to wake up R" ask="Those answers were saved ahead of time. From here you’ll do some typing, and R itself will answer.">
+
+<WakeR />
+
+</Move>
+
+<Move title="Your turn: fewer tiles, more you">
+
+<RTasks ids="sum-gain sum-left sum-pair sum-brackets" />
+
+</Move>
+
+<Move title="Take home">
+
+<RecapCard bullets={[
+  "You write one line, and R answers it.",
+  "Maths signs are `+`, `-`, `*` for times and `/` for divide.",
+  "Brackets say what to do first.",
+]} />
+
+<Pip say="I asked R how many treats I should get. It needs a number, apparently." />
+
+</Move>
+
+<Checkpoint id="say-something" />
+
+</Dig>
